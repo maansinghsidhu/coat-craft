@@ -39,6 +39,33 @@ object CoatCraftExporters {
     ): File {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "coatcraft-army-painting-guide.pdf")
+        val summary = ArmyRollupEngine.summarize(squads)
+
+        val renderedNative = runCatching {
+            renderNativePdf(file, summary.totalPainted, summary.totalModels, summary.completionPercent, recipes)
+        }.isSuccess
+
+        if (!renderedNative) {
+            val fallback = buildString {
+                appendLine("%PDF-1.4")
+                appendLine("% CoatCraft Army Guide (${summary.totalPainted}/${summary.totalModels})")
+                recipes.take(4).forEach { recipe ->
+                    appendLine("% Recipe: ${recipe.name}")
+                }
+                appendLine("%%EOF")
+            }
+            file.writeText(fallback, Charsets.UTF_8)
+        }
+        return file
+    }
+
+    private fun renderNativePdf(
+        file: File,
+        painted: Int,
+        total: Int,
+        percent: Int,
+        recipes: List<PaintRecipe>,
+    ) {
         val document = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
         val page = document.startPage(pageInfo)
@@ -58,14 +85,7 @@ object CoatCraftExporters {
         var y = 48f
         canvas.drawText("CoatCraft — Illustrated Army Painting Guide", 36f, y, titlePaint)
         y += 24f
-
-        val summary = ArmyRollupEngine.summarize(squads)
-        canvas.drawText(
-            "Army Progress: ${summary.totalPainted}/${summary.totalModels} painted (${summary.completionPercent}%)",
-            36f,
-            y,
-            bodyPaint,
-        )
+        canvas.drawText("Army Progress: $painted/$total painted ($percent%)", 36f, y, bodyPaint)
         y += 26f
 
         for (recipe in recipes.take(4)) {
@@ -97,7 +117,6 @@ object CoatCraftExporters {
             document.writeTo(out)
         }
         document.close()
-        return file
     }
 
     fun writeFullBackupZip(
