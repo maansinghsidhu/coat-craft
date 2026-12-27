@@ -1,0 +1,108 @@
+package com.northfield.coatcraft
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import com.northfield.coatcraft.data.export.CoatCraftExporters
+import com.northfield.coatcraft.domain.catalog.PaintCatalog
+import com.northfield.coatcraft.domain.engine.ArmyRollupEngine
+import com.northfield.coatcraft.domain.engine.RecipeDagEngine
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class CoatCraftUiTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun matrixSearchAndDeltaEMatchSheet_rendersAndCalibrates() {
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("paint_card_gw_mephiston_red").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("input_paint_search").performTextReplacement("Mephiston")
+        composeRule.onNodeWithTag("paint_card_gw_mephiston_red").assertIsDisplayed().performClick()
+
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("delta_e_wheel_canvas").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("delta_e_wheel_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("input_calibrate_hex").performTextReplacement("#A31418")
+        composeRule.onNodeWithTag("btn_apply_hex").performClick()
+        composeRule.onNodeWithTag("btn_close_match_sheet").performClick()
+    }
+
+    @Test
+    fun recipeWorkbenchAndArmyProgress_workEndToEnd() {
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("tab_recipes").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tab_recipes").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("layered_coat_stack_canvas").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("layered_coat_stack_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_step_down_0").performClick()
+
+        composeRule.onNodeWithTag("tab_army").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("army_summary_card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("army_summary_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
+    }
+
+    @Test
+    fun proPreviewAndOfflineAiAdvisor_saveSuggestedRecipe() {
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("btn_open_paywall").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_open_paywall").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("switch_debug_pro_paywall").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("switch_debug_pro_paywall").performClick()
+        composeRule.onNodeWithTag("btn_close_paywall").performClick()
+
+        composeRule.onNodeWithTag("tab_recipes").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("btn_open_ai").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_open_ai").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithTag("btn_run_ai").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("input_ai_prompt").performTextReplacement("Crimson armor scheme")
+        composeRule.onNodeWithTag("btn_run_ai").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("btn_apply_ai_result").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_apply_ai_result").performClick()
+    }
+
+    @Test
+    fun exporters_writeValidPdfAndZipFiles() {
+        val ctx = composeRule.activity
+        val pdf = CoatCraftExporters.writeArmyGuidePdf(
+            context = ctx,
+            squads = ArmyRollupEngine.defaultStarterSquads(),
+            recipes = RecipeDagEngine.defaultStarterRecipes(),
+        )
+        assertTrue(pdf.exists() && pdf.length() > 100L)
+
+        val zip = CoatCraftExporters.writeFullBackupZip(
+            context = ctx,
+            paints = PaintCatalog.defaultPaints(),
+            recipes = RecipeDagEngine.defaultStarterRecipes(),
+            squads = ArmyRollupEngine.defaultStarterSquads(),
+        )
+        assertTrue(zip.exists() && zip.length() > 100L)
+    }
+}

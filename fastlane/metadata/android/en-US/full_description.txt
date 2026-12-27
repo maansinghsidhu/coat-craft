@@ -1,0 +1,15 @@
+CoatCraft is your offline-first tabletop hobby bench for tracking miniature paints, finding exact cross-brand equivalents, building layered coat recipes, and finishing your army backlog.
+
+CORE OFFLINE FEATURES (FREE FOREVER, NO ADS, NO FORCED LOGIN)
+• CIE ΔE2000 Perceptual Paint Matcher: Compare Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK 3rd Gen, and Monument Pro Acryl paints with calibrated visual swatch wheels.
+• Manual Swatch Calibration: Override inaccurate factory hex swatches with your own calibrated hex code and match against paints you already own.
+• Pot Stock & Shopping List: Toggle Full, Low, Empty, and Wishlist states in one tap and export shareable shopping lists or formula-safe CSV backups.
+• Layered Coat Recipe Workbench: Build primer -> base -> wash -> drybrush -> highlight stacks with an interactive layered coat visualizer and reorderable steps.
+• Army Backlog Tracker & Glance Widget: Track Primed, Basecoated, Shaded, and Finished model counts per squad, plus a Home Screen widget and instant "Do I Own This?" app shortcut.
+
+COATCRAFT PRO (OPTIONAL UPGRADE)
+• Gemini 2.5 Flash Paint Advisor: Identify paint racks from a photo or generate step-by-step miniature recipes using only paints already marked Owned in your inventory.
+• Multi-Device Cloud Sync: Optional Google Sign-In & encrypted Firestore bench sync across phone and tablet.
+• Illustrated PDF Army Guides & Full CSV/JSON Backup ZIPs + custom paint mix ratios.
+
+Privacy Promise: Zero ads, zero tracking SDKs, and 100% offline core operation.

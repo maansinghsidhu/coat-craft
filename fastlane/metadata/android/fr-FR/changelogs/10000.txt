@@ -1,0 +1,6 @@
+Version initiale v1.0.0 de CoatCraft :
+• Plus de 75 peintures Citadel, Vallejo, Army Painter, AK 3rd Gen et Pro Acryl
+• Comparateur CIE ΔE2000 et calibration manuelle Hex
+• Atelier de recettes en couches et suivi d'escouades
+• Widget Glance et raccourci « Je l'ai déjà ? »
+• Offre Pro avec Gemini 2.5 Flash, guides PDF et Sync Cloud

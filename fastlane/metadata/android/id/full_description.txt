@@ -1,0 +1,15 @@
+CoatCraft adalah bangku hobi atas meja luar talian pertama anda untuk menjejaki cat miniatur, mencari padanan silang jenama yang tepat, membina resipi kot berlapis, dan menyiapkan cadangan pasukan anda.
+
+CIRI LUAR TALIAN UTAMA (PERCUMA SELAMANYA, TIADA IKLAN, TIADA LOG MASUK DIPAKSA)
+• Pemadan Cat Persepsi CIE ΔE2000: Bandingkan cat Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK Gen ke-3, dan Monument Pro Acryl dengan roda swatch visual yang dikalibrasi.
+• Kalibrasi Swatch Manual: Ganti swatch hex kilang yang tidak tepat dengan kod hex terkalibrasi anda sendiri dan padankan dengan cat yang anda sudah miliki.
+• Stok Botol & Senarai Beli-belah: Togol status Penuh, Rendah, Kosong, dan Senarai Hajat dalam satu ketikan serta eksport senarai beli-belah atau sandaran CSV selamat formula.
+• Meja Kerja Resipi Kot Berlapis: Bina timbunan lapisan primer -> asas -> basuh -> berus kering -> sorotan dengan visualizer kot berlapis interaktif dan langkah boleh disusun semula.
+• Penjejak Cadangan Pasukan & Widget Sekilas: Jejak kiraan model Diprimer, Dilapisi Asas, Disuluh, dan Selesai setiap skuad, ditambah widget Skrin Utama dan pintasan apl "Adakah Saya Memiliki Ini?" segera.
+
+COATCRAFT PRO ( NAIK TARAF PILIHAN)
+• Penasihat Cat Gemini 2.5 Flash: Kenal pasti rak cat daripada foto atau jana resipi miniatur langkah demi langkah menggunakan hanya cat yang telah ditandakan Dimiliki dalam inventori anda.
+• Pautan Awan Berbilang Peranti: Log Masuk Google Pilihan & pautan meja Firestore disulitkan merentasi telefon dan tablet.
+• Panduan Pasukan PDF Bergambar & ZIP Sandaran CSV/JSON Penuh + nisbah campuran cat tersuai.
+
+Janji Privasi: Sifar iklan, sifar SDK penjejakan, dan operasi teras 100% luar talian.

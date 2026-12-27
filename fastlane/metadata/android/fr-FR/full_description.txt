@@ -1,0 +1,12 @@
+CoatCraft est votre atelier hors ligne pour suivre vos peintures de figurines, trouver des équivalents exacts entre marques, créer des fiches de recettes en couches et terminer votre armée.
+
+FONCTIONNALITÉS HORS LIGNE (GRATUIT, SANS PUB, SANS COMPTE OBLIGATOIRE)
+• Comparateur CIE ΔE2000 : Comparez Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK 3rd Gen et Pro Acryl avec roue chromatique visuelle.
+• Calibration manuelle Hex : Corrigez les nuanciers d'usine imprécis et filtrez par pots déjà possédés.
+• Gestion de stock et liste d'achats : Basculez entre Plein, Bas, Vide et Souhait et exportez votre liste ou CSV.
+• Recettes en couches et suivi d'armée : Suivez vos figurines sous-couchées et peintes avec widget d'accueil Glance.
+
+COATCRAFT PRO (OPTIONNEL)
+• Conseiller Gemini 2.5 Flash, synchronisation Google + Firestore, guides PDF illustrés et sauvegarde ZIP complète.
+
+Confidentialité : Zéro publicité, zéro traceur, fonctionnement hors ligne intégral.

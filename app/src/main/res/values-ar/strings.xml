@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">سجل جيش CoatCraft</string>
+    <string name="widget_description">تتبع المجسمات المطلية وعلوان الطلاء المملوكة من الشاشة الرئيسية.</string>
+    <string name="shortcut_store_lookup_short">فحص الملكية</string>
+    <string name="shortcut_store_lookup_long">هل أمتلك هذا الطلاء؟ بحث المتجر</string>
+    <string name="shortcut_recipe_short">حزمة الوصفات</string>
+    <string name="shortcut_recipe_long">فتح منضدة الوصفات ذات الطبقات</string>
+
+    <string name="bench_title">منضدة عمل CoatCraft</string>
+    <string name="bench_subtitle">%1$d مملوكة · %2$d في قائمة الأمنيات</string>
+    <string name="mode_matrix">المصفوفة</string>
+    <string name="mode_recipes">الوصفات</string>
+    <string name="mode_army">الجيش</string>
+    <string name="action_store_lookup">هل أمتلك هذا؟</string>
+    <string name="action_settings">إعدادات المنضدة</string>
+    <string name="action_upgrade_pro">برو</string>
+    <string name="badge_pro_active">برو</string>
+
+    <string name="search_paints_hint">ابحث عن اسم الطلاء أو العلامة التجارية أو SKU…</string>
+    <string name="filter_all_brands">جميع العلامات التجارية</string>
+    <string name="filter_all_stock">جميع المخزون</string>
+    <string name="filter_owned_only">المملوكة فقط</string>
+    <string name="filter_shopping_list">قائمة التسوق</string>
+    <string name="stock_full">ممتلئ</string>
+    <string name="stock_low">منخفض</string>
+    <string name="stock_empty">فارغ</string>
+    <string name="stock_wishlist">قائمة الأمنيات</string>
+    <string name="stock_unowned">غير مملوكة</string>
+
+    <string name="finish_base">أساسي</string>
+    <string name="finish_layer">طبقة</string>
+    <string name="finish_shade">غسول</string>
+    <string name="finish_contrast">سريع الطلاء</string>
+    <string name="finish_metallic">معدني</string>
+    <string name="finish_technical">تقني</string>
+
+    <string name="matrix_empty_title">لا توجد دهانات تطابق عامل التصفية الخاص بك</string>
+    <string name="matrix_empty_body">امحُ مصطلح البحث أو بدّل العلامات التجارية لعرض سجل العينات الكامل.</string>
+    <string name="action_reset_filters">إعادة ضبط المرشحات</string>
+    <string name="action_add_custom_paint">إضافة طلاء مخصص</string>
+
+    <string name="sheet_match_title">مطابقة العلامات التجارية ΔE2000</string>
+    <string name="sheet_stock_label">حالة مخزون العلبة</string>
+    <string name="sheet_calibrate_label">معايرة عينة Hex</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (مثل #8F1A1A)</string>
+    <string name="action_apply_hex">تطبيق المعايرة</string>
+    <string name="action_reset_hex">إعادة تعيين Hex المصنع</string>
+    <string name="sheet_equivalents_title">الأنسب والأقرب (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">إظهار البدائل المملوكة فقط</string>
+    <string name="delta_e_exact">مطابقة تامة</string>
+    <string name="delta_e_close">بديل قريب</string>
+    <string name="delta_e_shift">تحول ملحوظ</string>
+    <string name="delta_e_distant">لون مميز / بعيد</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">معاير</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+
+    <string name="recipes_header">بطاقات الوصفات ذات الطبقات</string>
+    <string name="action_new_recipe">وصفة جديدة</string>
+    <string name="action_ai_importer">مخطط الذكاء الاصطناعي</string>
+    <string name="action_export_shopping_list">تصدير قائمة التسوق</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="recipes_empty_title">لا توجد بطاقات وصفات بعد</string>
+    <string name="recipes_empty_body">أنشئ حزمة طبقات من البرايمر إلى الإضاءة أو أنشئ واحدة باستخدام Gemini AI.</string>
+    <string name="recipe_steps_count">%1$d طبقات · %2$d مفقودة</string>
+    <string name="recipe_add_coat">إضافة خطوة طبقة</string>
+    <string name="recipe_move_up">نقل الطبقة لأعلى</string>
+    <string name="recipe_move_down">نقل الطبقة لأدنى</string>
+    <string name="recipe_mix_ratio">نسبة الخلط %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">يفتح إصدار Pro نسب الخلط المخصصة ودليل PDF المصور.</string>
+
+    <string name="stage_primer">برايمر</string>
+    <string name="stage_base">أساسي</string>
+    <string name="stage_wash">غسول</string>
+    <string name="stage_drybrush">فرشاة جافة</string>
+    <string name="stage_highlight">إضاءة بارزة</string>
+    <string name="stage_glaze">طلاء شفاف</string>
+    <string name="stage_technical">تقني</string>
+
+    <string name="dialog_new_recipe_title">إنشاء بطاقة وصفة</string>
+    <string name="field_recipe_name">اسم الوصفة (مثل درع نحاسي مظلم)</string>
+    <string name="field_army_name">الجيش / الفصيل</string>
+    <string name="field_target_surface">السطح المستهدف (درع، عباءة، بشرة)</string>
+    <string name="dialog_add_step_title">إضافة طبقة طلاء</string>
+    <string name="field_paint_picker">اختر طلاء من الكتالوج</string>
+    <string name="field_dilution_note">ملاحظة التخفيف / التقنية</string>
+
+    <string name="army_header">متتبع سجل الجيش</string>
+    <string name="action_new_squad">إضافة فرقة</string>
+    <string name="action_export_pdf">دليل PDF</string>
+    <string name="action_export_zip">نسخ احتياطي ZIP</string>
+    <string name="army_empty_title">لا توجد فرق جيش متتبعة</string>
+    <string name="army_empty_body">أضف دفعة وحدتك الأولى لتتبع المجسمات الممهدة والمطلية بالأساس والمنتهية.</string>
+    <string name="army_progress_summary">%1$d / %2$d مطلية (%3$d%%)</string>
+    <string name="army_velocity_pro">السرعة الأسبوعية: %1$.1f مجسم/أسبوع · %2$d في السجل</string>
+    <string name="army_stage_primed">تم التمهيد</string>
+    <string name="army_stage_basecoated">مطلي أساسياً</string>
+    <string name="army_stage_shaded">مضلل</string>
+    <string name="army_stage_painted">مكتمل</string>
+    <string name="dialog_new_squad_title">إضافة فرقة جيش</string>
+    <string name="field_squad_name">اسم الفرقة (مثل 10x Intercessors)</string>
+    <string name="field_target_models">عدد المجسمات المستهدف</string>
+
+    <string name="ai_sheet_title">مستشار الطلاء Gemini 2.5 Flash</string>
+    <string name="ai_mode_rack">مستورد صور الرفوف</string>
+    <string name="ai_mode_scheme">مخطط الدهانات المملوكة</string>
+    <string name="ai_prompt_hint">صف المجسم أو التقط صورة للرف…</string>
+    <string name="action_capture_photo">التقاط صورة</string>
+    <string name="action_run_ai">التحليل بواسطة Gemini</string>
+    <string name="action_apply_ai_result">تطبيق على منضدة العمل</string>
+    <string name="ai_offline_badge">وضع معاينة دون اتصال</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash مباشر</string>
+
+    <string name="paywall_title">فتح إصدار CoatCraft Pro</string>
+    <string name="paywall_subtitle">مستشار الرف والمخطط بالذكاء الاصطناعي، المزامنة السحابية، نسب الخلط، وأدلة PDF المصورة.</string>
+    <string name="plan_monthly_title">الاستوديو الشهري</string>
+    <string name="plan_monthly_price">$3.99 / شهرياً</string>
+    <string name="plan_yearly_title">تصريح المنضدة السنوي</string>
+    <string name="plan_yearly_price">$24.99 / سنوياً</string>
+    <string name="plan_yearly_badge">أفضل قيمة</string>
+    <string name="plan_lifetime_title">فتح النقابة مدى الحياة</string>
+    <string name="plan_lifetime_price">$49.99 لمرة واحدة</string>
+    <string name="action_subscribe_now">المتابعة باستخدام Google Play</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+
+    <string name="settings_title">إعدادات المنضدة والمزامنة</string>
+    <string name="settings_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="settings_cloud_sync">المزامنة السحابية (Google + Firestore)</string>
+    <string name="action_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="settings_debug_pro_preview">تصحيح معاينة Pro (اختبار دون اتصال)</string>
+    <string name="settings_import_csv">استيراد CSV المخزون</string>
+    <string name="settings_privacy_note" formatted="false">يعمل 100% دون اتصال. المزامنة والذكاء الاصطناعي اختيارية.</string>
+
+    <string name="widget_empty_army">انقر لإضافة فرقة الجيش الأولى</string>
+    <string name="widget_models_fmt">%1$d / %2$d مطلية</string>
+    <string name="widget_pots_fmt">%1$d علبة مملوكة</string>
+</resources>

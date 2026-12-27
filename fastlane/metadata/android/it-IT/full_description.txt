@@ -1,0 +1,15 @@
+CoatCraft è il tuo banco hobbistico da tavolo offline per tracciare i colori per miniature, trovare esatti equivalenti tra marchi, creare ricette a strati e completare il backlog del tuo esercito.
+
+CARATTERISTICHE OFFLINE ESSENZIALI (GRATIS PER SEMPRE, SENZA ANNUNCI, SENZA LOGIN FORZATO)
+• Traduttore cromatico CIE ΔE2000 tra marchi: Confronta Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK 3rd Gen e Monument Pro Acryl con ruote cromatiche calibrate.
+• Calibrazione manuale dei campioni: Sostituisci i campioni esadecimali di fabbrica imprecisi con il tuo codice esadecimale calibrato e confrontalo con i colori che già possiedi.
+• Scorte barattoli e lista della spesa: Attiva gli stati Pieno, In esaurimento, Vuoto e Lista dei desideri con un tocco ed esporta liste della spesa o backup CSV sicuri.
+• Banco ricette a strati: Crea sequenze da primer a luce con un visualizzatore interattivo a strati e passaggi riordinabili.
+• Tracciatore backlog esercito e widget: Traccia i modelli Primerizzati, a Base, Ombreggiati e Finiti per squadra, con un widget per la schermata principale e collegamento rapido "Lo possiedo?".
+
+COATCRAFT PRO (AGGIORNAMENTO OPZIONALE)
+• Consulente colori Gemini 2.5 Flash: Identifica rastrelliere da una foto o genera ricette passo-passo usando solo i colori già segnati come posseduti.
+• Sincronizzazione cloud multi-dispositivo: Accesso Google opzionale e sincronizzazione Firestore crittografata tra telefono e tablet.
+• Guide PDF illustrate per esercito, backup ZIP completi e rapporti di miscela personalizzati.
+
+Promessa sulla privacy: Zero annunci, zero SDK di tracciamento e operatività core 100% offline.

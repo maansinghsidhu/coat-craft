@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Suivi d\'Armée</string>
+    <string name="widget_description">Suivez vos figurines peintes et vos pots de peinture depuis l\'écran d\'accueil.</string>
+    <string name="shortcut_store_lookup_short">En stock ?</string>
+    <string name="shortcut_store_lookup_long">Ai-je cette peinture ? Recherche magasin</string>
+    <string name="shortcut_recipe_short">Pile Recettes</string>
+    <string name="shortcut_recipe_long">Ouvrir l\'atelier de recettes en couches</string>
+
+    <string name="bench_title">Atelier CoatCraft</string>
+    <string name="bench_subtitle">%1$d en stock · %2$d souhaités</string>
+    <string name="mode_matrix">Matrice</string>
+    <string name="mode_recipes">Recettes</string>
+    <string name="mode_army">Armée</string>
+    <string name="action_store_lookup">Je l\'ai déjà ?</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Rechercher nom, marque ou code SKU…</string>
+    <string name="filter_all_brands">Toutes marques</string>
+    <string name="filter_all_stock">Tout le stock</string>
+    <string name="filter_owned_only">Possédés</string>
+    <string name="filter_shopping_list">Liste d\'achats</string>
+    <string name="stock_full">Plein</string>
+    <string name="stock_low">Bas</string>
+    <string name="stock_empty">Vide</string>
+    <string name="stock_wishlist">Souhait</string>
+    <string name="stock_unowned">Non possédé</string>
+
+    <string name="finish_base">Base</string>
+    <string name="finish_layer">Éclairci</string>
+    <string name="finish_shade">Lavis</string>
+    <string name="finish_contrast">Contraste</string>
+    <string name="finish_metallic">Métallique</string>
+    <string name="finish_technical">Technique</string>
+
+    <string name="matrix_empty_title">Aucune peinture trouvée</string>
+    <string name="matrix_empty_body">Effacez votre recherche ou changez de marque pour voir le nuancier complet.</string>
+    <string name="action_reset_filters">Réinitialiser</string>
+    <string name="action_add_custom_paint">Ajouter Peinture</string>
+
+    <string name="sheet_match_title">Équivalent ΔE2000</string>
+    <string name="sheet_stock_label">État du pot</string>
+    <string name="sheet_calibrate_label">Calibrer le code Hex</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (ex. #8F1A1A)</string>
+    <string name="action_apply_hex">Appliquer</string>
+    <string name="action_reset_hex">Réinitialiser Hex</string>
+    <string name="sheet_equivalents_title">Équivalents proches (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Afficher uniquement les pots possédés</string>
+    <string name="delta_e_exact">Correspondance exacte</string>
+    <string name="delta_e_close">Équivalent proche</string>
+    <string name="delta_e_shift">Nuance visible</string>
+    <string name="delta_e_distant">Accent / Distant</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Calibré</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+
+    <string name="recipes_header">Fiches Recettes en Couches</string>
+    <string name="action_new_recipe">Nouvelle Recette</string>
+    <string name="action_ai_importer">Schéma IA</string>
+    <string name="action_export_shopping_list">Liste d\'achats</string>
+    <string name="action_export_csv">Exporter CSV</string>
+    <string name="recipes_empty_title">Aucune fiche recette</string>
+    <string name="recipes_empty_body">Créez une pile de couches ou générez-en une avec Gemini IA.</string>
+    <string name="recipe_steps_count">%1$d couches · %2$d manquantes</string>
+    <string name="recipe_add_coat">Ajouter Couche</string>
+    <string name="recipe_move_up">Monter la couche</string>
+    <string name="recipe_move_down">Descendre la couche</string>
+    <string name="recipe_mix_ratio">Ratio %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro débloque les ratios de mélange et guides PDF illustrés.</string>
+
+    <string name="stage_primer">Sous-couche</string>
+    <string name="stage_base">Base</string>
+    <string name="stage_wash">Lavis</string>
+    <string name="stage_drybrush">Brossage</string>
+    <string name="stage_highlight">Éclaircissement</string>
+    <string name="stage_glaze">Glacis</string>
+    <string name="stage_technical">Technique</string>
+
+    <string name="dialog_new_recipe_title">Créer une fiche recette</string>
+    <string name="field_recipe_name">Nom de recette (ex. Armure Laiton)</string>
+    <string name="field_army_name">Armée / Faction</string>
+    <string name="field_target_surface">Surface cible (Armure, Cape, Peau)</string>
+    <string name="dialog_add_step_title">Ajouter une couche</string>
+    <string name="field_paint_picker">Choisir une peinture</string>
+    <string name="field_dilution_note">Note de dilution / technique</string>
+
+    <string name="army_header">Suivi d\'Armée &amp; Pile</string>
+    <string name="action_new_squad">Ajouter Escouade</string>
+    <string name="action_export_pdf">Guide PDF</string>
+    <string name="action_export_zip">Sauvegarde ZIP</string>
+    <string name="army_empty_title">Aucune escouade suivie</string>
+    <string name="army_empty_body">Ajoutez votre première unité pour suivre les figurines sous-couchées et terminées.</string>
+    <string name="army_progress_summary">%1$d / %2$d peintes (%3$d%%)</string>
+    <string name="army_velocity_pro">Rythme : %1$.1f fig./sem. · %2$d restantes</string>
+    <string name="army_stage_primed">Sous-couchées</string>
+    <string name="army_stage_basecoated">Couche de base</string>
+    <string name="army_stage_shaded">Ombrées</string>
+    <string name="army_stage_painted">Terminées</string>
+    <string name="dialog_new_squad_title">Ajouter une escouade</string>
+    <string name="field_squad_name">Nom d\'escouade (ex. 10x Intercessors)</string>
+    <string name="field_target_models">Nombre de figurines</string>
+
+    <string name="ai_sheet_title">Conseiller Peinture Gemini 2.5 Flash</string>
+    <string name="ai_mode_rack">Import Photo Rack</string>
+    <string name="ai_mode_scheme">Schéma Pots Possédés</string>
+    <string name="ai_prompt_hint">Décrivez la figurine ou photographiez le rack…</string>
+    <string name="action_capture_photo">Prendre Photo</string>
+    <string name="action_run_ai">Analyser avec Gemini</string>
+    <string name="action_apply_ai_result">Appliquer à l\'atelier</string>
+    <string name="ai_offline_badge">Mode Aperçu Hors Ligne</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash en direct</string>
+
+    <string name="paywall_title">Débloquer CoatCraft Pro</string>
+    <string name="paywall_subtitle">Conseiller IA, synchronisation cloud, ratios de mélange et guides PDF illustrés.</string>
+    <string name="plan_monthly_title">Studio Mensuel</string>
+    <string name="plan_monthly_price">$3.99 / mois</string>
+    <string name="plan_yearly_title">Passe Annuel Atelier</string>
+    <string name="plan_yearly_price">$24.99 / an</string>
+    <string name="plan_yearly_badge">MEILLEURE OFFRE</string>
+    <string name="plan_lifetime_title">Accès Guilde à Vie</string>
+    <string name="plan_lifetime_price">$49.99 une fois</string>
+    <string name="action_subscribe_now">Continuer avec Google Play</string>
+    <string name="action_restore_purchases">Restaurer les achats</string>
+
+    <string name="settings_title">Paramètres &amp; Sync</string>
+    <string name="settings_dynamic_color">Couleurs dynamiques Material You</string>
+    <string name="settings_cloud_sync">Sync Cloud (Google + Firestore)</string>
+    <string name="action_sign_in_google">Connexion Google</string>
+    <string name="action_sync_now">Synchroniser</string>
+    <string name="action_sign_out">Déconnexion</string>
+    <string name="settings_debug_pro_preview">Aperçu Pro Debug (QA hors ligne)</string>
+    <string name="settings_import_csv">Importer inventaire CSV</string>
+    <string name="settings_privacy_note" formatted="false">100% utilisable hors ligne. Sync et IA optionnels.</string>
+
+    <string name="widget_empty_army">Appuyez pour ajouter une escouade</string>
+    <string name="widget_models_fmt">%1$d / %2$d peintes</string>
+    <string name="widget_pots_fmt">%1$d pots en stock</string>
+</resources>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Backlog de Ejército</string>
+    <string name="widget_description">Rastrea miniaturas pintadas y botes de pintura desde tu pantalla de inicio.</string>
+    <string name="shortcut_store_lookup_short">¿Lo tengo?</string>
+    <string name="shortcut_store_lookup_long">¿Tengo esta pintura? Consulta en tienda</string>
+    <string name="shortcut_recipe_short">Pila de Recetas</string>
+    <string name="shortcut_recipe_long">Abrir Banco de Recetas por Capas</string>
+
+    <string name="bench_title">Banco de Trabajo CoatCraft</string>
+    <string name="bench_subtitle">%1$d en posesión · %2$d en lista de deseos</string>
+    <string name="mode_matrix">Matriz</string>
+    <string name="mode_recipes">Recetas</string>
+    <string name="mode_army">Ejército</string>
+    <string name="action_store_lookup">¿Tengo esta?</string>
+    <string name="action_settings">Ajustes del Banco</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Buscar nombre, marca o código…</string>
+    <string name="filter_all_brands">Todas las marcas</string>
+    <string name="filter_all_stock">Todo el stock</string>
+    <string name="filter_owned_only">Solo en posesión</string>
+    <string name="filter_shopping_list">Lista de compras</string>
+    <string name="stock_full">Lleno</string>
+    <string name="stock_low">Bajo</string>
+    <string name="stock_empty">Vacío</string>
+    <string name="stock_wishlist">Deseos</string>
+    <string name="stock_unowned">No disponible</string>
+
+    <string name="finish_base">Base</string>
+    <string name="finish_layer">Capa</string>
+    <string name="finish_shade">Sombra</string>
+    <string name="finish_contrast">Speedpaint</string>
+    <string name="finish_metallic">Metálico</string>
+    <string name="finish_technical">Técnico</string>
+
+    <string name="matrix_empty_title">Ninguna pintura coincide con tu filtro</string>
+    <string name="matrix_empty_body">Borra tu búsqueda o cambia de marca para ver todo el catálogo de muestras.</string>
+    <string name="action_reset_filters">Restablecer filtros</string>
+    <string name="action_add_custom_paint">Añadir pintura personalizada</string>
+
+    <string name="sheet_match_title">Equivalencias de Marca cruzada ΔE2000</string>
+    <string name="sheet_stock_label">Estado del bote</string>
+    <string name="sheet_calibrate_label">Calibrar Hex de muestra</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (ej. #8F1A1A)</string>
+    <string name="action_apply_hex">Aplicar calibración</string>
+    <string name="action_reset_hex">Restablecer Hex de fábrica</string>
+    <string name="sheet_equivalents_title">Equivalentes más cercanos (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Mostrar solo equivalentes en posesión</string>
+    <string name="delta_e_exact">Coincidencia exacta</string>
+    <string name="delta_e_close">Equivalente cercano</string>
+    <string name="delta_e_shift">Cambio perceptible</string>
+    <string name="delta_e_distant">Acento / Distante</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Calibrado</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+
+    <string name="recipes_header">Tarjetas de Recetas por Capas</string>
+    <string name="action_new_recipe">Nueva receta</string>
+    <string name="action_ai_importer">Esquema IA</string>
+    <string name="action_export_shopping_list">Exportar lista de compras</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="recipes_empty_title">Aún no hay tarjetas de recetas</string>
+    <string name="recipes_empty_body">Crea una pila de capas desde la imprimación hasta la luz o genérala con Gemini IA.</string>
+    <string name="recipe_steps_count">%1$d capas · %2$d faltantes</string>
+    <string name="recipe_add_coat">Añadir paso de capa</string>
+    <string name="recipe_move_up">Mover capa arriba</string>
+    <string name="recipe_move_down">Mover capa abajo</string>
+    <string name="recipe_mix_ratio">Relación de mezcla %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro desbloquea proporciones personalizadas y guías PDF ilustradas.</string>
+
+    <string name="stage_primer">Imprimación</string>
+    <string name="stage_base">Base</string>
+    <string name="stage_wash">Sombra</string>
+    <string name="stage_drybrush">Pincel seco</string>
+    <string name="stage_highlight">Luz</string>
+    <string name="stage_glaze">Glaseado</string>
+    <string name="stage_technical">Técnico</string>
+
+    <string name="dialog_new_recipe_title">Crear tarjeta de receta</string>
+    <string name="field_recipe_name">Nombre de receta (ej. Armadura de bronce oscuro)</string>
+    <string name="field_army_name">Ejército / Facción</string>
+    <string name="field_target_surface">Superficie objetivo (Armadura, Capa, Piel)</string>
+    <string name="dialog_add_step_title">Añadir capa de pintura</string>
+    <string name="field_paint_picker">Seleccionar pintura del catálogo</string>
+    <string name="field_dilution_note">Nota de dilución / técnica</string>
+
+    <string name="army_header">Rastreador de Backlog de Ejército</string>
+    <string name="action_new_squad">Añadir escuadra</string>
+    <string name="action_export_pdf">Guía PDF</string>
+    <string name="action_export_zip">Copia ZIP</string>
+    <string name="army_empty_title">Sin escuadras de ejército rastreadas</string>
+    <string name="army_empty_body">Añade tu primer lote de unidades para rastrear modelos imprimados, con capa base y terminados.</string>
+    <string name="army_progress_summary">%1$d / %2$d pintados (%3$d%%)</string>
+    <string name="army_velocity_pro">Velocidad semanal: %1$.1f modelos/sem · %2$d en backlog</string>
+    <string name="army_stage_primed">Imprimados</string>
+    <string name="army_stage_basecoated">Con capa base</string>
+    <string name="army_stage_shaded">Sombreados</string>
+    <string name="army_stage_painted">Terminados</string>
+    <string name="dialog_new_squad_title">Añadir escuadra de ejército</string>
+    <string name="field_squad_name">Nombre de escuadra (ej. 10x Intercessors)</string>
+    <string name="field_target_models">Número objetivo de modelos</string>
+
+    <string name="ai_sheet_title">Asesor de Pinturas Gemini 2.5 Flash</string>
+    <string name="ai_mode_rack">Importador de estante de pinturas</string>
+    <string name="ai_mode_scheme">Esquema con pinturas propias</string>
+    <string name="ai_prompt_hint">Describe la miniatura o captura foto del estante…</string>
+    <string name="action_capture_photo">Capturar foto</string>
+    <string name="action_run_ai">Analizar con Gemini</string>
+    <string name="action_apply_ai_result">Aplicar al banco</string>
+    <string name="ai_offline_badge">Modo vista previa offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash en vivo</string>
+
+    <string name="paywall_title">Desbloquear CoatCraft Pro</string>
+    <string name="paywall_subtitle">Asesor de IA para estantes y esquemas, sincronización en la nube, proporciones y guías PDF.</string>
+    <string name="plan_monthly_title">Estudio Mensual</string>
+    <string name="plan_monthly_price">$3.99 / mes</string>
+    <string name="plan_yearly_title">Pase de Banco Anual</string>
+    <string name="plan_yearly_price">$24.99 / año</string>
+    <string name="plan_yearly_badge">MEJOR VALOR</string>
+    <string name="plan_lifetime_title">Desbloqueo de Hermandad Vitalicio</string>
+    <string name="plan_lifetime_price">$49.99 pago único</string>
+    <string name="action_subscribe_now">Continuar con Google Play</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+
+    <string name="settings_title">Ajustes y Sincronización del Banco</string>
+    <string name="settings_dynamic_color">Colores dinámicos Material You</string>
+    <string name="settings_cloud_sync">Sincronización en la nube (Google + Firestore)</string>
+    <string name="action_sign_in_google">Iniciar sesión con Google</string>
+    <string name="action_sync_now">Sincronizar ahora</string>
+    <string name="action_sign_out">Cerrar sesión</string>
+    <string name="settings_debug_pro_preview">Depurar vista previa Pro (QA offline)</string>
+    <string name="settings_import_csv">Importar CSV de inventario</string>
+    <string name="settings_privacy_note" formatted="false">100% capaz offline. La sincronización y la IA son opcionales.</string>
+
+    <string name="widget_empty_army">Toca para añadir tu primera escuadra</string>
+    <string name="widget_models_fmt">%1$d / %2$d pintados</string>
+    <string name="widget_pots_fmt">%1$d botes en posesión</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_lookup"
+        android:shortcutId="store_lookup"
+        android:shortcutLongLabel="@string/shortcut_store_lookup_long"
+        android:shortcutShortLabel="@string/shortcut_store_lookup_short">
+        <intent
+            android:action="com.northfield.coatcraft.ACTION_STORE_LOOKUP"
+            android:targetClass="com.northfield.coatcraft.MainActivity"
+            android:targetPackage="com.northfield.coatcraft" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_recipe"
+        android:shortcutId="new_recipe"
+        android:shortcutLongLabel="@string/shortcut_recipe_long"
+        android:shortcutShortLabel="@string/shortcut_recipe_short">
+        <intent
+            android:action="com.northfield.coatcraft.ACTION_NEW_RECIPE"
+            android:targetClass="com.northfield.coatcraft.MainActivity"
+            android:targetPackage="com.northfield.coatcraft" />
+    </shortcut>
+</shortcuts>

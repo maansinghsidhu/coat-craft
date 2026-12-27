@@ -1,0 +1,6 @@
+CoatCraft 初始 v1.0.0 版本发布：
+• 包含 Citadel、Vallejo、Army Painter、AK 3rd Gen 及 Pro Acryl 等品牌的 75+ 种微缩模型油漆
+• 具备手动 HEX 校准功能的精确 CIE ΔE2000 跨品牌匹配器
+• 交互式分层配方工作台与军队积压追踪器
+• 桌面 Glance 小部件与“我拥有吗？”应用快捷方式
+• 可选专业版：集成 Gemini 2.5 Flash 配色顾问、PDF 指南与云端同步

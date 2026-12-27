@@ -1,0 +1,6 @@
+CoatCraft 초기 v1.0.0 버전 출시:
+• Citadel, Vallejo, Army Painter, AK 3rd Gen, Pro Acryl을 포함한 75종 이상의 미니어처 물감
+• 수동 16진수 보정이 포함된 정확한 CIE ΔE2000 브랜드 간 매처
+• 대화형 레이어드 레시피 작업대 및 군대 백로그 추적기
+• 글랜스 홈 화면 위젯 및 "보유 중?" 앱 바로 가기
+• Gemini 2.5 Flash 배색 어드바이저, PDF 가이드, 클라우드 동기화를 포함한 선택적 프로 티어
