@@ -22,6 +22,8 @@ import com.northfield.coatcraft.domain.engine.RecipeDagEngine
 import com.northfield.coatcraft.domain.model.AppTier
 import com.northfield.coatcraft.ui.CoatCraftApp
 import com.northfield.coatcraft.ui.CoatCraftViewModel
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -68,6 +70,42 @@ class CoatCraftUiTest {
             .performSemanticsAction(SemanticsActions.OnClick)
     }
 
+    private fun waitForState(
+        vm: CoatCraftViewModel,
+        label: String,
+        timeoutMillis: Long = 5_000L,
+        predicate: () -> Boolean,
+    ) {
+        try {
+            composeRule.waitUntil(timeoutMillis = timeoutMillis, condition = predicate)
+        } catch (err: Throwable) {
+            val st = vm.uiState.value
+            val squad = st.squads.firstOrNull { it.id == "squad_vanguard_intercessors" }
+            val info = buildString {
+                append("Timed out [$label]: mode=${st.mode}, tier=${st.tier}, ")
+                append("selPaint=${st.selectedPaintId}, calHex=${st.selectedPaint?.calibratedHex}, ")
+                append("painted=${squad?.paintedModels}, showAi=${st.showAiSheet}, ")
+                append("aiTitle=${st.aiSuggestion?.title}, recipes=${st.recipes.size}, ")
+                append("snack=${st.snackbarMessage}")
+            }
+            throw AssertionError(info, err)
+        }
+    }
+
+    @Test
+    fun repository_updatesPaintAndSquadPersistedInRoom() = runBlocking {
+        val ctx = ApplicationProvider.getApplicationContext<CoatCraftApplication>()
+        ctx.repository.ensureSeeded()
+        val (paints0, _, squads0) = ctx.repository.readAllSnapshot()
+        val meph = paints0.first { it.id == "gw_mephiston_red" }
+        ctx.repository.updatePaint(meph.copy(calibratedHex = "#A31418"))
+        val sq = squads0.first { it.id == "squad_vanguard_intercessors" }
+        ctx.repository.saveSquad(sq.copy(paintedModels = sq.paintedModels + 1))
+        val (paints1, _, squads1) = ctx.repository.readAllSnapshot()
+        assertEquals("#A31418", paints1.first { it.id == "gw_mephiston_red" }.calibratedHex)
+        assertEquals(sq.paintedModels + 1, squads1.first { it.id == "squad_vanguard_intercessors" }.paintedModels)
+    }
+
     @Test
     fun mainActivity_launchesWithoutCrashing() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -86,11 +124,11 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("delta_e_wheel_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("input_calibrate_hex").performScrollTo().performTextReplacement("#A31418")
         clickModalNode("btn_apply_hex")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "calibrated_hex") {
             vm.uiState.value.selectedPaint?.calibratedHex == "#A31418"
         }
         clickModalNode("btn_close_match_sheet")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "close_match_sheet") {
             vm.uiState.value.selectedPaintId == null
         }
     }
@@ -115,7 +153,7 @@ class CoatCraftUiTest {
             .performScrollToNode(hasTestTag("btn_inc_painted_squad_vanguard_intercessors"))
         waitForTag("btn_inc_painted_squad_vanguard_intercessors", vm)
         composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "inc_painted_models") {
             vm.uiState.value.squads.firstOrNull {
                 it.id == "squad_vanguard_intercessors"
             }?.paintedModels == 6
@@ -130,11 +168,11 @@ class CoatCraftUiTest {
         waitForTag("switch_debug_pro_paywall", vm)
         composeRule.waitForIdle()
         clickModalNode("switch_debug_pro_paywall")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "enable_pro_preview") {
             vm.uiState.value.tier == AppTier.PRO
         }
         clickModalNode("btn_close_paywall")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "close_paywall") {
             !vm.uiState.value.showPaywall
         }
 
@@ -147,7 +185,7 @@ class CoatCraftUiTest {
         clickModalNode("btn_run_ai")
         waitForTag("btn_apply_ai_result", vm)
         clickModalNode("btn_apply_ai_result")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        waitForState(vm, "apply_ai_recipe") {
             !vm.uiState.value.showAiSheet &&
                 vm.uiState.value.recipes.any { it.name.contains("Crimson", ignoreCase = true) }
         }

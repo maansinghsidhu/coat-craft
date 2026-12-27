@@ -4,6 +4,7 @@ package com.northfield.coatcraft.ui.screens
 
 import android.app.Activity
 import android.graphics.Bitmap
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -162,7 +163,7 @@ fun PaywallSheet(
     onToggleDebugPro: (Boolean) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     var selectedPlanId by remember { mutableStateOf(BuildConfig.PRODUCT_PRO_YEARLY) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -273,7 +274,7 @@ fun BenchSettingsSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = LocalActivity.current
     val csvLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
