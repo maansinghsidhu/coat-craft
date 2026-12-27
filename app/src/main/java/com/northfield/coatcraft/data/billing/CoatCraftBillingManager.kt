@@ -126,9 +126,10 @@ class CoatCraftBillingManager(context: Context) : PurchasesUpdatedListener {
 
     fun launchPurchaseFlow(activity: Activity, productId: String): Boolean {
         val offer = mutableBillingState.value.offers.firstOrNull { it.productId == productId }
-        val details = offer?.productDetails ?: return false
-        if (!billingClient.isReady) return false
-
+        val details = offer?.productDetails
+        if (details == null || !billingClient.isReady) {
+            return false
+        }
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(details)
         if (offer.isSubscription && !offer.offerToken.isNullOrBlank()) {

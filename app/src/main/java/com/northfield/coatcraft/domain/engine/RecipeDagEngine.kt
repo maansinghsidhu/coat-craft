@@ -78,11 +78,9 @@ object RecipeDagEngine {
             .mapIndexed { idx, step -> step.copy(stepOrder = idx) }
 
     fun validateStageOrder(steps: List<RecipeStep>): Boolean {
-        if (steps.isEmpty()) return true
         val primerIdx = steps.indexOfFirst { it.stage == CoatStage.PRIMER }
         val highlightIdx = steps.indexOfFirst { it.stage == CoatStage.HIGHLIGHT }
-        if (primerIdx >= 0 && highlightIdx >= 0 && primerIdx > highlightIdx) return false
-        return true
+        return primerIdx < 0 || highlightIdx < 0 || primerIdx <= highlightIdx
     }
 
     fun buildShoppingListText(
@@ -124,12 +122,12 @@ object RecipeDagEngine {
     }
 
     fun parseInventoryImportCsv(rawCsv: String): List<Pair<String, PotStockState>> {
-        if (rawCsv.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) {
-            throw IllegalArgumentException("Import file exceeds 512 KB limit.")
+        require(rawCsv.toByteArray(Charsets.UTF_8).size <= MAX_IMPORT_BYTES) {
+            "Import file exceeds 512 KB limit."
         }
         val lines = rawCsv.lineSequence().filter { it.isNotBlank() }.take(MAX_IMPORT_ROWS + 1).toList()
-        if (lines.size > MAX_IMPORT_ROWS) {
-            throw IllegalArgumentException("Import exceeds $MAX_IMPORT_ROWS rows.")
+        require(lines.size <= MAX_IMPORT_ROWS) {
+            "Import exceeds $MAX_IMPORT_ROWS rows."
         }
         val updates = mutableListOf<Pair<String, PotStockState>>()
         for (line in lines.drop(1)) {
@@ -146,113 +144,117 @@ object RecipeDagEngine {
     }
 
     fun defaultStarterRecipes(): List<PaintRecipe> = listOf(
-        PaintRecipe(
-            id = "recipe_crimson_vanguard",
-            name = "Crimson Vanguard Armor",
-            armyName = "Blood Templars",
-            targetSurface = "Ceramite Plate",
-            notes = "Two thin basecoats over warm bone primer.",
-            steps = listOf(
-                RecipeStep(
-                    id = "step_cv_1",
-                    recipeId = "recipe_crimson_vanguard",
-                    stepOrder = 0,
-                    stage = CoatStage.PRIMER,
-                    paintId = "gw_wraithbone",
-                    paintName = "Wraithbone",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#E8DFC8",
-                    dilutionNote = "Smooth rattlecan or airbrush prime",
-                ),
-                RecipeStep(
-                    id = "step_cv_2",
-                    recipeId = "recipe_crimson_vanguard",
-                    stepOrder = 1,
-                    stage = CoatStage.BASE,
-                    paintId = "gw_mephiston_red",
-                    paintName = "Mephiston Red",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#9A1115",
-                    dilutionNote = "2 thin coats (2:1 paint to water)",
-                ),
-                RecipeStep(
-                    id = "step_cv_3",
-                    recipeId = "recipe_crimson_vanguard",
-                    stepOrder = 2,
-                    stage = CoatStage.WASH,
-                    paintId = "gw_nuln_oil",
-                    paintName = "Nuln Oil",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#1E1D1B",
-                    dilutionNote = "Pin-wash panel recesses only",
-                ),
-                RecipeStep(
-                    id = "step_cv_4",
-                    recipeId = "recipe_crimson_vanguard",
-                    stepOrder = 3,
-                    stage = CoatStage.HIGHLIGHT,
-                    paintId = "gw_evil_sunz",
-                    paintName = "Evil Sunz Scarlet",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#C01411",
-                    dilutionNote = "Crisp edge highlight on upper armor",
-                ),
+        crimsonVanguardRecipe(),
+        gildedRelicRecipe(),
+    )
+
+    private fun crimsonVanguardRecipe(): PaintRecipe = PaintRecipe(
+        id = "recipe_crimson_vanguard",
+        name = "Crimson Vanguard Armor",
+        armyName = "Blood Templars",
+        targetSurface = "Ceramite Plate",
+        notes = "Two thin basecoats over warm bone primer.",
+        steps = listOf(
+            RecipeStep(
+                id = "step_cv_1",
+                recipeId = "recipe_crimson_vanguard",
+                stepOrder = 0,
+                stage = CoatStage.PRIMER,
+                paintId = "gw_wraithbone",
+                paintName = "Wraithbone",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#E8DFC8",
+                dilutionNote = "Smooth rattlecan or airbrush prime",
             ),
-            updatedAtEpochMs = 1_700_000_000_000L,
-        ),
-        PaintRecipe(
-            id = "recipe_gilded_relic",
-            name = "Aged Brass & Relic Steel",
-            armyName = "Storm Wardens",
-            targetSurface = "Trim & Weapons",
-            notes = "Warm metallic trim with sepia patina.",
-            steps = listOf(
-                RecipeStep(
-                    id = "step_gr_1",
-                    recipeId = "recipe_gilded_relic",
-                    stepOrder = 0,
-                    stage = CoatStage.PRIMER,
-                    paintId = "gw_abaddon_black",
-                    paintName = "Abaddon Black",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#231F20",
-                    dilutionNote = "Dark metallic undercoat",
-                ),
-                RecipeStep(
-                    id = "step_gr_2",
-                    recipeId = "recipe_gilded_relic",
-                    stepOrder = 1,
-                    stage = CoatStage.BASE,
-                    paintId = "gw_leadbelcher",
-                    paintName = "Leadbelcher",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#6D7378",
-                    dilutionNote = "Even coverage on steel blades",
-                ),
-                RecipeStep(
-                    id = "step_gr_3",
-                    recipeId = "recipe_gilded_relic",
-                    stepOrder = 2,
-                    stage = CoatStage.WASH,
-                    paintId = "gw_agrax_earthshade",
-                    paintName = "Agrax Earthshade",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#543F2B",
-                    dilutionNote = "Wash trim and rivets",
-                ),
-                RecipeStep(
-                    id = "step_gr_4",
-                    recipeId = "recipe_gilded_relic",
-                    stepOrder = 3,
-                    stage = CoatStage.HIGHLIGHT,
-                    paintId = "gw_retributor_armour",
-                    paintName = "Retributor Armour",
-                    paintBrand = PaintBrand.CITADEL,
-                    hex = "#C3942A",
-                    dilutionNote = "Pick out raised trim edges",
-                ),
+            RecipeStep(
+                id = "step_cv_2",
+                recipeId = "recipe_crimson_vanguard",
+                stepOrder = 1,
+                stage = CoatStage.BASE,
+                paintId = "gw_mephiston_red",
+                paintName = "Mephiston Red",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#9A1115",
+                dilutionNote = "2 thin coats (2:1 paint to water)",
             ),
-            updatedAtEpochMs = 1_700_000_000_000L,
+            RecipeStep(
+                id = "step_cv_3",
+                recipeId = "recipe_crimson_vanguard",
+                stepOrder = 2,
+                stage = CoatStage.WASH,
+                paintId = "gw_nuln_oil",
+                paintName = "Nuln Oil",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#1E1D1B",
+                dilutionNote = "Pin-wash panel recesses only",
+            ),
+            RecipeStep(
+                id = "step_cv_4",
+                recipeId = "recipe_crimson_vanguard",
+                stepOrder = 3,
+                stage = CoatStage.HIGHLIGHT,
+                paintId = "gw_evil_sunz",
+                paintName = "Evil Sunz Scarlet",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#C01411",
+                dilutionNote = "Crisp edge highlight on upper armor",
+            ),
         ),
+        updatedAtEpochMs = 1_700_000_000_000L,
+    )
+
+    private fun gildedRelicRecipe(): PaintRecipe = PaintRecipe(
+        id = "recipe_gilded_relic",
+        name = "Aged Brass & Relic Steel",
+        armyName = "Storm Wardens",
+        targetSurface = "Trim & Weapons",
+        notes = "Warm metallic trim with sepia patina.",
+        steps = listOf(
+            RecipeStep(
+                id = "step_gr_1",
+                recipeId = "recipe_gilded_relic",
+                stepOrder = 0,
+                stage = CoatStage.PRIMER,
+                paintId = "gw_abaddon_black",
+                paintName = "Abaddon Black",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#231F20",
+                dilutionNote = "Dark metallic undercoat",
+            ),
+            RecipeStep(
+                id = "step_gr_2",
+                recipeId = "recipe_gilded_relic",
+                stepOrder = 1,
+                stage = CoatStage.BASE,
+                paintId = "gw_leadbelcher",
+                paintName = "Leadbelcher",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#6D7378",
+                dilutionNote = "Even coverage on steel blades",
+            ),
+            RecipeStep(
+                id = "step_gr_3",
+                recipeId = "recipe_gilded_relic",
+                stepOrder = 2,
+                stage = CoatStage.WASH,
+                paintId = "gw_agrax_earthshade",
+                paintName = "Agrax Earthshade",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#543F2B",
+                dilutionNote = "Wash trim and rivets",
+            ),
+            RecipeStep(
+                id = "step_gr_4",
+                recipeId = "recipe_gilded_relic",
+                stepOrder = 3,
+                stage = CoatStage.HIGHLIGHT,
+                paintId = "gw_retributor_armour",
+                paintName = "Retributor Armour",
+                paintBrand = PaintBrand.CITADEL,
+                hex = "#C3942A",
+                dilutionNote = "Pick out raised trim edges",
+            ),
+        ),
+        updatedAtEpochMs = 1_700_000_000_000L,
     )
 }

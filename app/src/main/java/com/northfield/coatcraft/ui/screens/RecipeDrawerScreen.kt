@@ -121,67 +121,19 @@ fun RecipeDrawerScreen(
         }
 
         if (activeRecipe == null) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.padding(24.dp),
-                ) {
-                    Text(stringResource(R.string.recipes_empty_title), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        stringResource(R.string.recipes_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Button(
-                        onClick = { showNewRecipeDialog = true },
-                        modifier = Modifier.testTag("btn_empty_new_recipe"),
-                    ) {
-                        Text(stringResource(R.string.action_new_recipe))
-                    }
-                }
-            }
+            RecipesEmptyState(onNewRecipe = { showNewRecipeDialog = true })
         } else {
-            val missingSteps = RecipeDagEngine.missingPaintsForRecipe(activeRecipe, state.paints)
-            RecipeHeaderCard(
-                recipe = activeRecipe,
-                missingCount = missingSteps.size,
-                selectedStepIndex = state.selectedStepIndex,
+            RecipeContentPane(
+                activeRecipe = activeRecipe,
+                state = state,
                 onAddCoat = { showAddStepDialog = true },
                 onDeleteRecipe = onDeleteRecipe,
+                onSelectStep = onSelectStep,
+                onMoveStep = { fromIdx, toIdx ->
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onMoveStep(fromIdx, toIdx)
+                },
             )
-
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().testTag("recipe_steps_list"),
-                contentPadding = PaddingValues(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                itemsIndexed(activeRecipe.steps, key = { _, step -> step.id }) { index, step ->
-                    val owned = step.paintId?.let { id ->
-                        state.paints.firstOrNull { it.id == id }?.stockState?.isOwned
-                    } ?: false
-                    RecipeStepRow(
-                        step = step,
-                        index = index,
-                        totalSteps = activeRecipe.steps.size,
-                        isSelected = index == state.selectedStepIndex,
-                        isOwned = owned,
-                        isPro = state.tier == AppTier.PRO,
-                        onSelect = { onSelectStep(index) },
-                        onMoveUp = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onMoveStep(index, index - 1)
-                        },
-                        onMoveDown = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onMoveStep(index, index + 1)
-                        },
-                    )
-                }
-            }
         }
     }
 
@@ -205,6 +157,69 @@ fun RecipeDrawerScreen(
                 showAddStepDialog = false
             },
         )
+    }
+}
+
+@Composable
+private fun RecipesEmptyState(onNewRecipe: () -> Unit) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(24.dp),
+        ) {
+            Text(stringResource(R.string.recipes_empty_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.recipes_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(onClick = onNewRecipe, modifier = Modifier.testTag("btn_empty_new_recipe")) {
+                Text(stringResource(R.string.action_new_recipe))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecipeContentPane(
+    activeRecipe: PaintRecipe,
+    state: CoatCraftUiState,
+    onAddCoat: () -> Unit,
+    onDeleteRecipe: () -> Unit,
+    onSelectStep: (Int) -> Unit,
+    onMoveStep: (Int, Int) -> Unit,
+) {
+    val missingSteps = RecipeDagEngine.missingPaintsForRecipe(activeRecipe, state.paints)
+    RecipeHeaderCard(
+        recipe = activeRecipe,
+        missingCount = missingSteps.size,
+        selectedStepIndex = state.selectedStepIndex,
+        onAddCoat = onAddCoat,
+        onDeleteRecipe = onDeleteRecipe,
+    )
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().testTag("recipe_steps_list"),
+        contentPadding = PaddingValues(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        itemsIndexed(activeRecipe.steps, key = { _, step -> step.id }) { index, step ->
+            val owned = step.paintId?.let { id ->
+                state.paints.firstOrNull { it.id == id }?.stockState?.isOwned
+            } ?: false
+            RecipeStepRow(
+                step = step,
+                index = index,
+                totalSteps = activeRecipe.steps.size,
+                isSelected = index == state.selectedStepIndex,
+                isOwned = owned,
+                isPro = state.tier == AppTier.PRO,
+                onSelect = { onSelectStep(index) },
+                onMoveUp = { onMoveStep(index, index - 1) },
+                onMoveDown = { onMoveStep(index, index + 1) },
+            )
+        }
     }
 }
 

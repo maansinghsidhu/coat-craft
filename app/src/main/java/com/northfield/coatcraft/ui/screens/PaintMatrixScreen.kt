@@ -331,8 +331,10 @@ fun StockStatePill(
         PotStockState.FULL -> OliveSuccess.copy(alpha = 0.16f) to OliveSuccess
         PotStockState.LOW -> AmberLowStock.copy(alpha = 0.18f) to AmberLowStock
         PotStockState.EMPTY -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
-        PotStockState.WISHLIST -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-        PotStockState.UNOWNED -> MaterialTheme.colorScheme.surfaceContainerHigh to MaterialTheme.colorScheme.onSurfaceVariant
+        PotStockState.WISHLIST ->
+            MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+        PotStockState.UNOWNED ->
+            MaterialTheme.colorScheme.surfaceContainerHigh to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     Surface(

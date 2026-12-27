@@ -70,7 +70,12 @@ object CoatCraftExporters {
 
         for (recipe in recipes.take(4)) {
             if (y > 760f) break
-            canvas.drawText("${recipe.name} (${recipe.armyName} · ${recipe.targetSurface})", 36f, y, titlePaint.apply { textSize = 13f })
+            canvas.drawText(
+                "${recipe.name} (${recipe.armyName} · ${recipe.targetSurface})",
+                36f,
+                y,
+                titlePaint.apply { textSize = 13f },
+            )
             y += 18f
             for (step in recipe.steps.take(5)) {
                 if (y > 790f) break

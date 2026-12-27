@@ -87,93 +87,112 @@ fun CoatCraftApp(
                 )
             },
         ) { innerPadding ->
-            Box(
+            WorkbenchBody(
+                state = state,
+                viewModel = viewModel,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
                     .navigationBarsPadding(),
-            ) {
-                when (state.mode) {
-                    WorkbenchMode.MATRIX -> PaintMatrixScreen(
-                        state = state,
-                        onSearchChange = viewModel::setSearchQuery,
-                        onBrandSelect = viewModel::setBrandFilter,
-                        onToggleOwnedOnly = viewModel::toggleOwnedOnlyFilter,
-                        onToggleShoppingList = viewModel::toggleShoppingListFilter,
-                        onResetFilters = viewModel::resetFilters,
-                        onOpenPaintMatch = { paint -> viewModel.openPaintMatchSheet(paint.id) },
-                        onCycleStock = viewModel::cyclePaintStock,
-                        onAddCustomPaint = viewModel::addCustomPaint,
-                    )
-                    WorkbenchMode.RECIPES -> RecipeDrawerScreen(
-                        state = state,
-                        onSelectRecipe = viewModel::selectRecipe,
-                        onSelectStep = viewModel::selectRecipeStep,
-                        onCreateRecipe = viewModel::createRecipe,
-                        onAddStep = viewModel::addStepToActiveRecipe,
-                        onMoveStep = viewModel::moveRecipeStep,
-                        onDeleteRecipe = viewModel::deleteActiveRecipe,
-                        onOpenAi = viewModel::openAiSheet,
-                        onExportShoppingList = viewModel::exportShoppingList,
-                        onExportCsv = viewModel::exportInventoryCsv,
-                    )
-                    WorkbenchMode.ARMY -> ArmyBacklogScreen(
-                        state = state,
-                        onAddSquad = viewModel::addSquad,
-                        onAdjustStage = viewModel::adjustSquadStage,
-                        onDeleteSquad = viewModel::deleteSquad,
-                        onExportPdf = viewModel::exportArmyGuidePdf,
-                        onExportZip = viewModel::exportBackupZip,
-                    )
-                }
-            }
-        }
-
-        val selectedPaint = state.selectedPaint
-        if (selectedPaint != null) {
-            PaintMatchSheet(
-                paint = selectedPaint,
-                state = state,
-                onDismiss = viewModel::closePaintMatchSheet,
-                onSetStock = viewModel::setPaintStock,
-                onApplyCalibration = viewModel::applyCalibratedHex,
-                onResetCalibration = viewModel::resetCalibratedHex,
-                onToggleOwnedOnly = viewModel::toggleOwnedEquivalentsOnly,
-                onSelectComparison = viewModel::selectComparisonPaint,
             )
         }
 
-        if (state.showAiSheet) {
-            AiSchemeSheet(
-                state = state,
-                onDismiss = viewModel::closeAiSheet,
-                onRunAi = viewModel::runAiAdvisor,
-                onApplySuggestion = viewModel::applyAiSuggestion,
-            )
-        }
+        WorkbenchModalHost(state = state, viewModel = viewModel)
+    }
+}
 
-        if (state.showPaywall) {
-            PaywallSheet(
+@Composable
+private fun WorkbenchBody(
+    state: CoatCraftUiState,
+    viewModel: CoatCraftViewModel,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier) {
+        when (state.mode) {
+            WorkbenchMode.MATRIX -> PaintMatrixScreen(
                 state = state,
-                onDismiss = viewModel::closePaywall,
-                onPurchase = viewModel::purchasePlan,
-                onRestore = viewModel::restorePurchases,
-                onToggleDebugPro = viewModel::setDebugProPreview,
+                onSearchChange = viewModel::setSearchQuery,
+                onBrandSelect = viewModel::setBrandFilter,
+                onToggleOwnedOnly = viewModel::toggleOwnedOnlyFilter,
+                onToggleShoppingList = viewModel::toggleShoppingListFilter,
+                onResetFilters = viewModel::resetFilters,
+                onOpenPaintMatch = { paint -> viewModel.openPaintMatchSheet(paint.id) },
+                onCycleStock = viewModel::cyclePaintStock,
+                onAddCustomPaint = viewModel::addCustomPaint,
+            )
+            WorkbenchMode.RECIPES -> RecipeDrawerScreen(
+                state = state,
+                onSelectRecipe = viewModel::selectRecipe,
+                onSelectStep = viewModel::selectRecipeStep,
+                onCreateRecipe = viewModel::createRecipe,
+                onAddStep = viewModel::addStepToActiveRecipe,
+                onMoveStep = viewModel::moveRecipeStep,
+                onDeleteRecipe = viewModel::deleteActiveRecipe,
+                onOpenAi = viewModel::openAiSheet,
+                onExportShoppingList = viewModel::exportShoppingList,
+                onExportCsv = viewModel::exportInventoryCsv,
+            )
+            WorkbenchMode.ARMY -> ArmyBacklogScreen(
+                state = state,
+                onAddSquad = viewModel::addSquad,
+                onAdjustStage = viewModel::adjustSquadStage,
+                onDeleteSquad = viewModel::deleteSquad,
+                onExportPdf = viewModel::exportArmyGuidePdf,
+                onExportZip = viewModel::exportBackupZip,
             )
         }
+    }
+}
 
-        if (state.showSettings) {
-            BenchSettingsSheet(
-                state = state,
-                onDismiss = viewModel::closeSettings,
-                onToggleDynamicColor = viewModel::setDynamicColorEnabled,
-                onToggleDebugPro = viewModel::setDebugProPreview,
-                onSignInGoogle = viewModel::signInWithGoogle,
-                onSyncNow = viewModel::syncNow,
-                onSignOut = viewModel::signOut,
-                onImportCsv = viewModel::importCsvText,
-            )
-        }
+@Composable
+private fun WorkbenchModalHost(
+    state: CoatCraftUiState,
+    viewModel: CoatCraftViewModel,
+) {
+    val selectedPaint = state.selectedPaint
+    if (selectedPaint != null) {
+        PaintMatchSheet(
+            paint = selectedPaint,
+            state = state,
+            onDismiss = viewModel::closePaintMatchSheet,
+            onSetStock = viewModel::setPaintStock,
+            onApplyCalibration = viewModel::applyCalibratedHex,
+            onResetCalibration = viewModel::resetCalibratedHex,
+            onToggleOwnedOnly = viewModel::toggleOwnedEquivalentsOnly,
+            onSelectComparison = viewModel::selectComparisonPaint,
+        )
+    }
+
+    if (state.showAiSheet) {
+        AiSchemeSheet(
+            state = state,
+            onDismiss = viewModel::closeAiSheet,
+            onRunAi = viewModel::runAiAdvisor,
+            onApplySuggestion = viewModel::applyAiSuggestion,
+        )
+    }
+
+    if (state.showPaywall) {
+        PaywallSheet(
+            state = state,
+            onDismiss = viewModel::closePaywall,
+            onPurchase = viewModel::purchasePlan,
+            onRestore = viewModel::restorePurchases,
+            onToggleDebugPro = viewModel::setDebugProPreview,
+        )
+    }
+
+    if (state.showSettings) {
+        BenchSettingsSheet(
+            state = state,
+            onDismiss = viewModel::closeSettings,
+            onToggleDynamicColor = viewModel::setDynamicColorEnabled,
+            onToggleDebugPro = viewModel::setDebugProPreview,
+            onSignInGoogle = viewModel::signInWithGoogle,
+            onSyncNow = viewModel::syncNow,
+            onSignOut = viewModel::signOut,
+            onImportCsv = viewModel::importCsvText,
+        )
     }
 }
 
@@ -214,46 +233,7 @@ private fun WorkbenchTopBar(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(
-                        onClick = onOpenPaywall,
-                        shape = RoundedCornerShape(10.dp),
-                        color = if (state.tier == AppTier.PRO) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.primaryContainer
-                        },
-                        modifier = Modifier.testTag("btn_open_paywall"),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.WorkspacePremium,
-                                contentDescription = null,
-                                tint = if (state.tier == AppTier.PRO) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                },
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = if (state.tier == AppTier.PRO) {
-                                    stringResource(R.string.badge_pro_active)
-                                } else {
-                                    stringResource(R.string.action_upgrade_pro)
-                                },
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (state.tier == AppTier.PRO) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                },
-                            )
-                        }
-                    }
-
+                    ProUpgradePill(isPro = state.tier == AppTier.PRO, onClick = onOpenPaywall)
                     IconButton(
                         onClick = onOpenSettings,
                         modifier = Modifier.testTag("btn_open_settings"),
@@ -266,27 +246,70 @@ private fun WorkbenchTopBar(
                 }
             }
 
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                val modes = listOf(
-                    Triple(WorkbenchMode.MATRIX, R.string.mode_matrix, Icons.Filled.GridView),
-                    Triple(WorkbenchMode.RECIPES, R.string.mode_recipes, Icons.Filled.Layers),
-                    Triple(WorkbenchMode.ARMY, R.string.mode_army, Icons.Filled.Shield),
+            WorkbenchModeRow(activeMode = state.mode, onSelectMode = onSelectMode)
+        }
+    }
+}
+
+@Composable
+private fun ProUpgradePill(
+    isPro: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(10.dp),
+        color = if (isPro) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
+        modifier = Modifier.testTag("btn_open_paywall"),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val tint = if (isPro) {
+                MaterialTheme.colorScheme.onPrimary
+            } else {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            }
+            Icon(imageVector = Icons.Filled.WorkspacePremium, contentDescription = null, tint = tint)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = if (isPro) {
+                    stringResource(R.string.badge_pro_active)
+                } else {
+                    stringResource(R.string.action_upgrade_pro)
+                },
+                style = MaterialTheme.typography.labelLarge,
+                color = tint,
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchModeRow(
+    activeMode: WorkbenchMode,
+    onSelectMode: (WorkbenchMode) -> Unit,
+) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        val modes = listOf(
+            Triple(WorkbenchMode.MATRIX, R.string.mode_matrix, Icons.Filled.GridView),
+            Triple(WorkbenchMode.RECIPES, R.string.mode_recipes, Icons.Filled.Layers),
+            Triple(WorkbenchMode.ARMY, R.string.mode_army, Icons.Filled.Shield),
+        )
+        modes.forEachIndexed { idx, (mode, labelRes, icon) ->
+            SegmentedButton(
+                selected = activeMode == mode,
+                onClick = { onSelectMode(mode) },
+                shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size),
+                icon = { Icon(icon, contentDescription = null) },
+                modifier = Modifier.testTag("tab_${mode.name.lowercase()}"),
+            ) {
+                Text(
+                    text = stringResource(labelRes),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                modes.forEachIndexed { idx, (mode, labelRes, icon) ->
-                    SegmentedButton(
-                        selected = state.mode == mode,
-                        onClick = { onSelectMode(mode) },
-                        shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size),
-                        icon = { Icon(icon, contentDescription = null) },
-                        modifier = Modifier.testTag("tab_${mode.name.lowercase()}"),
-                    ) {
-                        Text(
-                            text = stringResource(labelRes),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
             }
         }
     }

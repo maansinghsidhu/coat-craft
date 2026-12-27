@@ -33,8 +33,6 @@ import kotlin.math.min
 
 /**
  * Interactive Split Swatch-Comparison Delta-E Wheel Canvas.
- * Renders the target paint half-disc on the left and the candidate match half-disc on the right,
- * encircled by a calibrated CIE ΔE2000 closeness arc.
  */
 @Composable
 fun DeltaEWheelCanvas(
@@ -68,103 +66,92 @@ fun DeltaEWheelCanvas(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(
-            modifier = Modifier.size(164.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Canvas(modifier = Modifier.size(164.dp)) {
-                val diameter = min(size.width, size.height)
-                val radius = diameter / 2f
-                val center = Offset(size.width / 2f, size.height / 2f)
-                val outerStroke = 10.dp.toPx()
-
-                // Outer ΔE track ring
-                drawCircle(
-                    color = trackColor,
-                    radius = radius - outerStroke / 2f,
-                    center = center,
-                    style = Stroke(width = outerStroke),
-                )
-                // Closeness arc (360° = ΔE 0.0)
-                drawArc(
-                    color = ringColor,
-                    startAngle = -90f,
-                    sweepAngle = 360f * closenessFraction,
-                    useCenter = false,
-                    topLeft = Offset(outerStroke / 2f, outerStroke / 2f),
-                    size = Size(diameter - outerStroke, diameter - outerStroke),
-                    style = Stroke(width = outerStroke, cap = StrokeCap.Round),
-                )
-
-                val innerInset = outerStroke + 8.dp.toPx()
-                val innerDiameter = diameter - innerInset * 2f
-                val innerTopLeft = Offset(innerInset, innerInset)
-                val innerSize = Size(innerDiameter, innerDiameter)
-
-                // Left half-disc: target paint
-                drawArc(
-                    color = targetColor,
-                    startAngle = 90f,
-                    sweepAngle = 180f,
-                    useCenter = true,
-                    topLeft = innerTopLeft,
-                    size = innerSize,
-                )
-                // Right half-disc: candidate equivalent
-                drawArc(
-                    color = candidateColor,
-                    startAngle = -90f,
-                    sweepAngle = 180f,
-                    useCenter = true,
-                    topLeft = innerTopLeft,
-                    size = innerSize,
-                )
-                // Precision split hairline
-                drawLine(
-                    color = trackColor,
-                    start = Offset(center.x, innerInset),
-                    end = Offset(center.x, diameter - innerInset),
-                    strokeWidth = 2.dp.toPx(),
-                )
-            }
-        }
+        DeltaEWheelDial(
+            targetColor = targetColor,
+            candidateColor = candidateColor,
+            trackColor = trackColor,
+            ringColor = ringColor,
+            closenessFraction = closenessFraction,
+        )
         Row(
             modifier = Modifier.fillMaxWidth().height(36.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = targetLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                )
-                Text(
-                    text = targetHex,
-                    style = MonoMetricStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Text(text = targetLabel, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                Text(text = targetHex, style = MonoMetricStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text(
-                text = deltaText,
-                style = MonoMetricStyle,
-                color = ringColor,
+            Text(text = deltaText, style = MonoMetricStyle, color = ringColor)
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                Text(text = candidateLabel, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                Text(text = candidateHex, style = MonoMetricStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeltaEWheelDial(
+    targetColor: Color,
+    candidateColor: Color,
+    trackColor: Color,
+    ringColor: Color,
+    closenessFraction: Float,
+) {
+    Box(
+        modifier = Modifier.size(164.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(modifier = Modifier.size(164.dp)) {
+            val diameter = min(size.width, size.height)
+            val radius = diameter / 2f
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val outerStroke = 10.dp.toPx()
+
+            drawCircle(
+                color = trackColor,
+                radius = radius - outerStroke / 2f,
+                center = center,
+                style = Stroke(width = outerStroke),
             )
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.End,
-            ) {
-                Text(
-                    text = candidateLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                )
-                Text(
-                    text = candidateHex,
-                    style = MonoMetricStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            drawArc(
+                color = ringColor,
+                startAngle = -90f,
+                sweepAngle = 360f * closenessFraction,
+                useCenter = false,
+                topLeft = Offset(outerStroke / 2f, outerStroke / 2f),
+                size = Size(diameter - outerStroke, diameter - outerStroke),
+                style = Stroke(width = outerStroke, cap = StrokeCap.Round),
+            )
+
+            val innerInset = outerStroke + 8.dp.toPx()
+            val innerDiameter = diameter - innerInset * 2f
+            val innerTopLeft = Offset(innerInset, innerInset)
+            val innerSize = Size(innerDiameter, innerDiameter)
+
+            drawArc(
+                color = targetColor,
+                startAngle = 90f,
+                sweepAngle = 180f,
+                useCenter = true,
+                topLeft = innerTopLeft,
+                size = innerSize,
+            )
+            drawArc(
+                color = candidateColor,
+                startAngle = -90f,
+                sweepAngle = 180f,
+                useCenter = true,
+                topLeft = innerTopLeft,
+                size = innerSize,
+            )
+            drawLine(
+                color = trackColor,
+                start = Offset(center.x, innerInset),
+                end = Offset(center.x, diameter - innerInset),
+                strokeWidth = 2.dp.toPx(),
+            )
         }
     }
 }

@@ -69,7 +69,6 @@ fun PaintMatchSheet(
     onSelectComparison: (String) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var hexInput by remember(paint.id, paint.effectiveHex) { mutableStateOf(paint.effectiveHex) }
     val activeMatch = state.comparisonMatch
 
     ModalBottomSheet(
@@ -84,29 +83,7 @@ fun PaintMatchSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.sheet_match_title),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = "${paint.brand.displayName} · ${paint.name}",
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_match_sheet"),
-                ) {
-                    Text(stringResource(R.string.action_close))
-                }
-            }
+            MatchSheetHeader(paint = paint, onDismiss = onDismiss)
 
             if (activeMatch != null) {
                 DeltaEWheelCanvas(
@@ -119,96 +96,155 @@ fun PaintMatchSheet(
                 )
             }
 
-            Text(
-                text = stringResource(R.string.sheet_stock_label),
-                style = MaterialTheme.typography.titleMedium,
+            StockSelectorSection(paint = paint, onSetStock = onSetStock)
+            CalibrationSection(
+                paint = paint,
+                onApplyCalibration = onApplyCalibration,
+                onResetCalibration = onResetCalibration,
             )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PotStockState.entries.forEach { stockOption ->
-                    FilterChip(
-                        selected = paint.stockState == stockOption,
-                        onClick = { onSetStock(paint, stockOption) },
-                        label = { Text(stockStateLabel(stockOption)) },
-                        modifier = Modifier.testTag("chip_stock_${stockOption.name}"),
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.sheet_calibrate_label),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedTextField(
-                    value = hexInput,
-                    onValueChange = { hexInput = it },
-                    placeholder = { Text(stringResource(R.string.sheet_calibrate_hint)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f).testTag("input_calibrate_hex"),
-                )
-                Button(
-                    onClick = { onApplyCalibration(paint, hexInput) },
-                    modifier = Modifier.testTag("btn_apply_hex"),
-                ) {
-                    Text(stringResource(R.string.action_apply_hex))
-                }
-            }
-            if (paint.isCalibrated) {
-                OutlinedButton(
-                    onClick = { onResetCalibration(paint) },
-                    modifier = Modifier.testTag("btn_reset_hex"),
-                ) {
-                    Text(stringResource(R.string.action_reset_hex))
-                }
-            }
 
             HorizontalDivider()
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.sheet_equivalents_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.sheet_owned_equivalents_only),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Switch(
-                        checked = state.ownedEquivalentsOnly,
-                        onCheckedChange = { onToggleOwnedOnly() },
-                        modifier = Modifier.testTag("switch_owned_equivalents"),
-                    )
-                }
-            }
-
-            state.selectedPaintMatches.forEach { match ->
-                EquivalentMatchRow(
-                    match = match,
-                    isSelected = activeMatch?.paint?.id == match.paint.id,
-                    onClick = { onSelectComparison(match.paint.id) },
-                )
-            }
+            EquivalentsSection(
+                state = state,
+                activeMatch = activeMatch,
+                onToggleOwnedOnly = onToggleOwnedOnly,
+                onSelectComparison = onSelectComparison,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+}
+
+@Composable
+private fun MatchSheetHeader(
+    paint: PaintItem,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.sheet_match_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "${paint.brand.displayName} · ${paint.name}",
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        }
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.testTag("btn_close_match_sheet"),
+        ) {
+            Text(stringResource(R.string.action_close))
+        }
+    }
+}
+
+@Composable
+private fun StockSelectorSection(
+    paint: PaintItem,
+    onSetStock: (PaintItem, PotStockState) -> Unit,
+) {
+    Text(text = stringResource(R.string.sheet_stock_label), style = MaterialTheme.typography.titleMedium)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PotStockState.entries.forEach { stockOption ->
+            FilterChip(
+                selected = paint.stockState == stockOption,
+                onClick = { onSetStock(paint, stockOption) },
+                label = { Text(stockStateLabel(stockOption)) },
+                modifier = Modifier.testTag("chip_stock_${stockOption.name}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CalibrationSection(
+    paint: PaintItem,
+    onApplyCalibration: (PaintItem, String) -> Unit,
+    onResetCalibration: (PaintItem) -> Unit,
+) {
+    var hexInput by remember(paint.id, paint.effectiveHex) { mutableStateOf(paint.effectiveHex) }
+
+    Text(text = stringResource(R.string.sheet_calibrate_label), style = MaterialTheme.typography.titleMedium)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedTextField(
+            value = hexInput,
+            onValueChange = { hexInput = it },
+            placeholder = { Text(stringResource(R.string.sheet_calibrate_hint)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_calibrate_hex"),
+        )
+        Button(
+            onClick = { onApplyCalibration(paint, hexInput) },
+            modifier = Modifier.testTag("btn_apply_hex"),
+        ) {
+            Text(stringResource(R.string.action_apply_hex))
+        }
+    }
+    if (paint.isCalibrated) {
+        OutlinedButton(
+            onClick = { onResetCalibration(paint) },
+            modifier = Modifier.testTag("btn_reset_hex"),
+        ) {
+            Text(stringResource(R.string.action_reset_hex))
+        }
+    }
+}
+
+@Composable
+private fun EquivalentsSection(
+    state: CoatCraftUiState,
+    activeMatch: ColorMatchResult?,
+    onToggleOwnedOnly: () -> Unit,
+    onSelectComparison: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.sheet_equivalents_title),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.sheet_owned_equivalents_only),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Switch(
+                checked = state.ownedEquivalentsOnly,
+                onCheckedChange = { onToggleOwnedOnly() },
+                modifier = Modifier.testTag("switch_owned_equivalents"),
+            )
+        }
+    }
+
+    state.selectedPaintMatches.forEach { match ->
+        EquivalentMatchRow(
+            match = match,
+            isSelected = activeMatch?.paint?.id == match.paint.id,
+            onClick = { onSelectComparison(match.paint.id) },
+        )
     }
 }
 
@@ -251,8 +287,10 @@ private fun EquivalentMatchRow(
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                 )
+                val subText = "${match.paint.code} · ${stockStateLabel(match.paint.stockState)} · " +
+                    deltaTierLabel(match.tier)
                 Text(
-                    text = "${match.paint.code} · ${stockStateLabel(match.paint.stockState)} · ${deltaTierLabel(match.tier)}",
+                    text = subText,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

@@ -633,18 +633,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         filters: WorkbenchFilterParams,
         modals: ModalParams,
     ): CoatCraftUiState {
-        val query = filters.searchQuery.trim().lowercase()
-        val filtered = data.paints.filter { paint ->
-            val brandOk = filters.brandFilter == null || paint.brand == filters.brandFilter
-            val ownedOk = !filters.ownedOnlyFilter || paint.stockState.isOwned
-            val shopOk = !filters.shoppingListFilter || paint.stockState.needsShopping
-            val queryOk = query.isBlank() ||
-                paint.name.lowercase().contains(query) ||
-                paint.brand.displayName.lowercase().contains(query) ||
-                paint.code.lowercase().contains(query)
-            brandOk && ownedOk && shopOk && queryOk
-        }
-
+        val filtered = filterPaints(data.paints, filters)
         val selectedPaint = data.paints.firstOrNull { it.id == filters.selectedPaintId }
         val matches = if (selectedPaint != null) {
             PaintMatcherEngine.findEquivalents(
@@ -659,7 +648,6 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         }
 
         val isPro = data.billing.isPlayProActive || (BuildConfig.DEBUG && data.settings.debugProPreview)
-        val mergedSnackbar = modals.snackbarMessage ?: data.billing.statusMessage
 
         return CoatCraftUiState(
             mode = filters.mode,
@@ -686,10 +674,27 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
             showAiSheet = modals.showAiSheet,
             aiLoading = modals.aiLoading,
             aiSuggestion = modals.aiSuggestion,
-            snackbarMessage = mergedSnackbar,
+            snackbarMessage = modals.snackbarMessage ?: data.billing.statusMessage,
             ownedPotCount = data.paints.count { it.stockState.isOwned },
             wishlistPotCount = data.paints.count { it.stockState.needsShopping },
         )
+    }
+
+    private fun filterPaints(
+        paints: List<PaintItem>,
+        filters: WorkbenchFilterParams,
+    ): List<PaintItem> {
+        val query = filters.searchQuery.trim().lowercase()
+        return paints.filter { paint ->
+            val brandOk = filters.brandFilter == null || paint.brand == filters.brandFilter
+            val ownedOk = !filters.ownedOnlyFilter || paint.stockState.isOwned
+            val shopOk = !filters.shoppingListFilter || paint.stockState.needsShopping
+            val queryOk = query.isBlank() ||
+                paint.name.lowercase().contains(query) ||
+                paint.brand.displayName.lowercase().contains(query) ||
+                paint.code.lowercase().contains(query)
+            brandOk && ownedOk && shopOk && queryOk
+        }
     }
 
     private data class DataBundle(

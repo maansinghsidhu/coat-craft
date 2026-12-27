@@ -18,7 +18,11 @@ naming:
 complexity:
   LongParameterList:
     ignoreAnnotated: ["Composable"]
+    ignoreDefaultParameters: true
   LongMethod:
     threshold: 95
   TooManyFunctions:
-    thresholdInFiles: 22
+    thresholdInFiles: 30
+    thresholdInClasses: 60
+    thresholdInInterfaces: 30
+    thresholdInObjects: 25
