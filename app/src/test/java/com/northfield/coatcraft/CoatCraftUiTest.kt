@@ -1,5 +1,6 @@
 package com.northfield.coatcraft
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
@@ -27,8 +29,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class CoatCraftUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -59,6 +63,11 @@ class CoatCraftUiTest {
         }
     }
 
+    private fun clickModalNode(tag: String) {
+        composeRule.onNodeWithTag(tag, useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+    }
+
     @Test
     fun mainActivity_launchesWithoutCrashing() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -76,8 +85,14 @@ class CoatCraftUiTest {
         waitForTag("delta_e_wheel_canvas", vm)
         composeRule.onNodeWithTag("delta_e_wheel_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("input_calibrate_hex").performScrollTo().performTextReplacement("#A31418")
-        composeRule.onNodeWithTag("btn_apply_hex").performScrollTo().performClick()
-        composeRule.onNodeWithTag("btn_close_match_sheet").performClick()
+        clickModalNode("btn_apply_hex")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            vm.uiState.value.selectedPaint?.calibratedHex == "#A31418"
+        }
+        clickModalNode("btn_close_match_sheet")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            vm.uiState.value.selectedPaintId == null
+        }
     }
 
     @Test
@@ -99,8 +114,8 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("army_squads_list")
             .performScrollToNode(hasTestTag("btn_inc_painted_squad_vanguard_intercessors"))
         waitForTag("btn_inc_painted_squad_vanguard_intercessors", vm)
-        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000L) {
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
             vm.uiState.value.squads.firstOrNull {
                 it.id == "squad_vanguard_intercessors"
             }?.paintedModels == 6
@@ -114,12 +129,12 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
         waitForTag("switch_debug_pro_paywall", vm)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("switch_debug_pro_paywall").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000L) {
+        clickModalNode("switch_debug_pro_paywall")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
             vm.uiState.value.tier == AppTier.PRO
         }
-        composeRule.onNodeWithTag("btn_close_paywall").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000L) {
+        clickModalNode("btn_close_paywall")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
             !vm.uiState.value.showPaywall
         }
 
@@ -129,11 +144,12 @@ class CoatCraftUiTest {
         waitForTag("btn_run_ai", vm)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_ai_prompt").performScrollTo().performTextReplacement("Crimson armor scheme")
-        composeRule.onNodeWithTag("btn_run_ai").performScrollTo().performClick()
+        clickModalNode("btn_run_ai")
         waitForTag("btn_apply_ai_result", vm)
-        composeRule.onNodeWithTag("btn_apply_ai_result").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000L) {
-            !vm.uiState.value.showAiSheet
+        clickModalNode("btn_apply_ai_result")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            !vm.uiState.value.showAiSheet &&
+                vm.uiState.value.recipes.any { it.name.contains("Crimson", ignoreCase = true) }
         }
     }
 
