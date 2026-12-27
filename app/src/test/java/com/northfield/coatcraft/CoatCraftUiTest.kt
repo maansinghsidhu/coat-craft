@@ -1,12 +1,15 @@
 package com.northfield.coatcraft
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.coatcraft.data.export.CoatCraftExporters
 import com.northfield.coatcraft.domain.catalog.PaintCatalog
@@ -36,6 +39,17 @@ class CoatCraftUiTest {
         return app
     }
 
+    private fun waitForTag(tag: String, timeoutMillis: Long = 5_000L) {
+        try {
+            composeRule.waitUntil(timeoutMillis = timeoutMillis) {
+                composeRule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (err: Throwable) {
+            val tree = runCatching { composeRule.onRoot(useUnmergedTree = true).printToString() }.getOrDefault("")
+            throw AssertionError("Timed out waiting for tag '$tag'.\n$tree", err)
+        }
+    }
+
     @Test
     fun mainActivity_launchesWithoutCrashing() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -45,18 +59,12 @@ class CoatCraftUiTest {
     @Test
     fun matrixSearchAndDeltaEMatchSheet_rendersAndCalibrates() {
         launchApp()
-        composeRule.waitUntil(timeoutMillis = 10_000L) {
-            composeRule.onAllNodesWithTag("paint_matrix_grid").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("paint_matrix_grid", timeoutMillis = 10_000L)
         composeRule.onNodeWithTag("input_paint_search").performTextReplacement("Mephiston")
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("paint_card_gw_mephiston_red").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("paint_card_gw_mephiston_red")
         composeRule.onNodeWithTag("paint_card_gw_mephiston_red").assertIsDisplayed().performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("delta_e_wheel_canvas").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("delta_e_wheel_canvas")
         composeRule.onNodeWithTag("delta_e_wheel_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("input_calibrate_hex").performScrollTo().performTextReplacement("#A31418")
         composeRule.onNodeWithTag("btn_apply_hex").performScrollTo().performClick()
@@ -66,51 +74,38 @@ class CoatCraftUiTest {
     @Test
     fun recipeWorkbenchAndArmyProgress_workEndToEnd() {
         launchApp()
-        composeRule.waitUntil(timeoutMillis = 10_000L) {
-            composeRule.onAllNodesWithTag("tab_recipes").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("tab_recipes", timeoutMillis = 10_000L)
         composeRule.onNodeWithTag("tab_recipes").performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("layered_coat_stack_canvas").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("layered_coat_stack_canvas")
         composeRule.onNodeWithTag("layered_coat_stack_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_step_down_0").performClick()
+        composeRule.onNodeWithTag("btn_step_down_0").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_army").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("army_summary_card").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("army_summary_card")
         composeRule.onNodeWithTag("army_summary_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performScrollTo().performClick()
     }
 
     @Test
     fun proPreviewAndOfflineAiAdvisor_saveSuggestedRecipe() {
         launchApp()
-        composeRule.waitUntil(timeoutMillis = 10_000L) {
-            composeRule.onAllNodesWithTag("btn_open_paywall").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_open_paywall", timeoutMillis = 10_000L)
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("switch_debug_pro_paywall").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("switch_debug_pro_paywall")
         composeRule.onNodeWithTag("switch_debug_pro_paywall").performScrollTo().performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_paywall").assertIsOn()
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_recipes").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("btn_open_ai").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithTag("btn_open_ai").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("btn_run_ai").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_open_ai")
+        composeRule.onNodeWithTag("btn_open_ai").performScrollTo().performClick()
+        waitForTag("btn_run_ai")
         composeRule.onNodeWithTag("input_ai_prompt").performScrollTo().performTextReplacement("Crimson armor scheme")
         composeRule.onNodeWithTag("btn_run_ai").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("btn_apply_ai_result").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_apply_ai_result")
         composeRule.onNodeWithTag("btn_apply_ai_result").performScrollTo().performClick()
     }
 

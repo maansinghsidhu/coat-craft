@@ -140,6 +140,8 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         ),
     )
 
+    private var latestSettings = BenchSettings()
+
     private val dataFlow = combine(
         repository.paintsFlow,
         repository.recipesFlow,
@@ -147,6 +149,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         repository.settingsFlow,
         billingManager.billingState,
     ) { paints, recipes, squads, settings, billing ->
+        latestSettings = settings
         DataBundle(paints, recipes, squads, settings, billing)
     }
 
@@ -158,7 +161,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         buildUiState(data, filters, modals)
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000L),
+        started = SharingStarted.Eagerly,
         initialValue = CoatCraftUiState(),
     )
 
@@ -448,8 +451,13 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    private fun isProUnlockedNow(): Boolean {
+        val debugOverride = modalState.value.debugProOverride ?: latestSettings.debugProPreview
+        return billingManager.billingState.value.isPlayProActive || (BuildConfig.DEBUG && debugOverride)
+    }
+
     fun openAiSheet() {
-        if (uiState.value.tier != AppTier.PRO) {
+        if (!isProUnlockedNow()) {
             openPaywall()
             return
         }
