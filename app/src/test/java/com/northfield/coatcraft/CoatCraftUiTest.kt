@@ -1,6 +1,7 @@
 package com.northfield.coatcraft
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -8,6 +9,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
@@ -94,9 +96,15 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("tab_army").assertIsDisplayed().performClick()
         waitForTag("army_summary_card", vm)
         composeRule.onNodeWithTag("army_summary_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("army_squads_list").performScrollToIndex(1)
+        composeRule.onNodeWithTag("army_squads_list")
+            .performScrollToNode(hasTestTag("btn_inc_painted_squad_vanguard_intercessors"))
         waitForTag("btn_inc_painted_squad_vanguard_intercessors", vm)
         composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            vm.uiState.value.squads.firstOrNull {
+                it.id == "squad_vanguard_intercessors"
+            }?.paintedModels == 6
+        }
     }
 
     @Test
@@ -106,11 +114,11 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
         waitForTag("switch_debug_pro_paywall", vm)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("switch_debug_pro_paywall").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_paywall").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 3_000L) {
             vm.uiState.value.tier == AppTier.PRO
         }
-        composeRule.onNodeWithTag("btn_close_paywall").performClick()
+        composeRule.onNodeWithTag("btn_close_paywall").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 3_000L) {
             !vm.uiState.value.showPaywall
         }
@@ -124,6 +132,9 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("btn_run_ai").performScrollTo().performClick()
         waitForTag("btn_apply_ai_result", vm)
         composeRule.onNodeWithTag("btn_apply_ai_result").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            !vm.uiState.value.showAiSheet
+        }
     }
 
     @Test
