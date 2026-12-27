@@ -1,13 +1,14 @@
 package com.northfield.coatcraft
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
@@ -79,13 +80,17 @@ class CoatCraftUiTest {
 
         waitForTag("layered_coat_stack_canvas")
         composeRule.onNodeWithTag("layered_coat_stack_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_step_down_0").performScrollTo().performClick()
+        composeRule.onNodeWithTag("recipe_steps_list").performScrollToIndex(1)
+        waitForTag("btn_step_down_0")
+        composeRule.onNodeWithTag("btn_step_down_0").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_army").performClick()
         waitForTag("army_summary_card")
         composeRule.onNodeWithTag("army_summary_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performScrollTo().performClick()
+        composeRule.onNodeWithTag("army_squads_list").performScrollToIndex(1)
+        waitForTag("btn_inc_painted_squad_vanguard_intercessors")
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
     }
 
     @Test
@@ -94,8 +99,10 @@ class CoatCraftUiTest {
         waitForTag("btn_open_paywall", timeoutMillis = 10_000L)
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
         waitForTag("switch_debug_pro_paywall")
-        composeRule.onNodeWithTag("switch_debug_pro_paywall").performScrollTo().performClick()
-        composeRule.onNodeWithTag("switch_debug_pro_paywall").assertIsOn()
+        composeRule.onNodeWithTag("switch_debug_pro_paywall").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
         composeRule.waitForIdle()
 

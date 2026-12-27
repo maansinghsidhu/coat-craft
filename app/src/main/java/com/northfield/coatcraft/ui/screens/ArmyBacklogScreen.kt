@@ -105,9 +105,8 @@ fun ArmyBacklogScreen(
             }
         }
 
-        ArmySummaryCard(state = state)
-
         if (state.squads.isEmpty()) {
+            ArmySummaryCard(state = state)
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
@@ -134,6 +133,9 @@ fun ArmyBacklogScreen(
                 contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                item(key = "army_summary") {
+                    ArmySummaryCard(state = state)
+                }
                 items(state.squads, key = { it.id }) { squad ->
                     SquadProgressCard(
                         squad = squad,

@@ -184,6 +184,15 @@ fun PaywallSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (BuildConfig.DEBUG) {
+                ToggleSettingRow(
+                    label = stringResource(R.string.settings_debug_pro_preview),
+                    checked = state.settings.debugProPreview,
+                    onCheckedChange = onToggleDebugPro,
+                    testTag = "switch_debug_pro_paywall",
+                )
+                HorizontalDivider()
+            }
             state.billingState.offers.forEach { offer ->
                 PaywallOfferCard(
                     offer = offer,
@@ -202,15 +211,6 @@ fun PaywallSheet(
                 modifier = Modifier.fillMaxWidth().testTag("btn_restore_purchases"),
             ) {
                 Text(stringResource(R.string.action_restore_purchases))
-            }
-            if (BuildConfig.DEBUG) {
-                HorizontalDivider()
-                ToggleSettingRow(
-                    label = stringResource(R.string.settings_debug_pro_preview),
-                    checked = state.settings.debugProPreview,
-                    onCheckedChange = onToggleDebugPro,
-                    testTag = "switch_debug_pro_paywall",
-                )
             }
             Spacer(modifier = Modifier.height(16.dp))
         }

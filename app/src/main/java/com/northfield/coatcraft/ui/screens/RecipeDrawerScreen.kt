@@ -190,19 +190,21 @@ private fun RecipeContentPane(
     onMoveStep: (Int, Int) -> Unit,
 ) {
     val missingSteps = RecipeDagEngine.missingPaintsForRecipe(activeRecipe, state.paints)
-    RecipeHeaderCard(
-        recipe = activeRecipe,
-        missingCount = missingSteps.size,
-        selectedStepIndex = state.selectedStepIndex,
-        onAddCoat = onAddCoat,
-        onDeleteRecipe = onDeleteRecipe,
-    )
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("recipe_steps_list"),
         contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        item(key = "recipe_header") {
+            RecipeHeaderCard(
+                recipe = activeRecipe,
+                missingCount = missingSteps.size,
+                selectedStepIndex = state.selectedStepIndex,
+                onAddCoat = onAddCoat,
+                onDeleteRecipe = onDeleteRecipe,
+            )
+        }
         itemsIndexed(activeRecipe.steps, key = { _, step -> step.id }) { index, step ->
             val owned = step.paintId?.let { id ->
                 state.paints.firstOrNull { it.id == id }?.stockState?.isOwned
