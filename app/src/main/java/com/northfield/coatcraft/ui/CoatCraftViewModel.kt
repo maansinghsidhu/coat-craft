@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -103,6 +104,7 @@ private data class ModalParams(
     val aiLoading: Boolean,
     val aiSuggestion: AiSchemeSuggestion?,
     val snackbarMessage: String?,
+    val debugProOverride: Boolean? = null,
 )
 
 class CoatCraftViewModel(application: Application) : AndroidViewModel(application) {
@@ -171,73 +173,85 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun setMode(mode: WorkbenchMode) {
-        filterState.value = filterState.value.copy(mode = mode)
+        filterState.update { it.copy(mode = mode) }
     }
 
     fun openStoreLookupShortcut() {
-        filterState.value = filterState.value.copy(
-            mode = WorkbenchMode.MATRIX,
-            ownedOnlyFilter = false,
-            shoppingListFilter = false,
-        )
+        filterState.update {
+            it.copy(
+                mode = WorkbenchMode.MATRIX,
+                ownedOnlyFilter = false,
+                shoppingListFilter = false,
+            )
+        }
     }
 
     fun setSearchQuery(query: String) {
-        filterState.value = filterState.value.copy(searchQuery = query)
+        filterState.update { it.copy(searchQuery = query) }
     }
 
     fun setBrandFilter(brand: PaintBrand?) {
-        filterState.value = filterState.value.copy(brandFilter = brand)
+        filterState.update { it.copy(brandFilter = brand) }
     }
 
     fun toggleOwnedOnlyFilter() {
-        val current = filterState.value.ownedOnlyFilter
-        filterState.value = filterState.value.copy(
-            ownedOnlyFilter = !current,
-            shoppingListFilter = false,
-        )
+        filterState.update {
+            it.copy(
+                ownedOnlyFilter = !it.ownedOnlyFilter,
+                shoppingListFilter = false,
+            )
+        }
     }
 
     fun toggleShoppingListFilter() {
-        val current = filterState.value.shoppingListFilter
-        filterState.value = filterState.value.copy(
-            shoppingListFilter = !current,
-            ownedOnlyFilter = false,
-        )
+        filterState.update {
+            it.copy(
+                shoppingListFilter = !it.shoppingListFilter,
+                ownedOnlyFilter = false,
+            )
+        }
     }
 
     fun resetFilters() {
-        filterState.value = filterState.value.copy(
-            searchQuery = "",
-            brandFilter = null,
-            ownedOnlyFilter = false,
-            shoppingListFilter = false,
-        )
+        filterState.update {
+            it.copy(
+                searchQuery = "",
+                brandFilter = null,
+                ownedOnlyFilter = false,
+                shoppingListFilter = false,
+            )
+        }
     }
 
     fun openPaintMatchSheet(paintId: String) {
-        filterState.value = filterState.value.copy(
-            selectedPaintId = paintId,
-            comparisonPaintId = null,
-        )
+        filterState.update {
+            it.copy(
+                selectedPaintId = paintId,
+                comparisonPaintId = null,
+            )
+        }
     }
 
     fun closePaintMatchSheet() {
-        filterState.value = filterState.value.copy(
-            selectedPaintId = null,
-            comparisonPaintId = null,
-        )
+        filterState.update {
+            it.copy(
+                selectedPaintId = null,
+                comparisonPaintId = null,
+            )
+        }
     }
 
     fun selectComparisonPaint(paintId: String) {
-        filterState.value = filterState.value.copy(comparisonPaintId = paintId)
+        filterState.update { it.copy(comparisonPaintId = paintId) }
     }
 
     fun toggleOwnedEquivalentsOnly() {
-        filterState.value = filterState.value.copy(
-            ownedEquivalentsOnly = !filterState.value.ownedEquivalentsOnly,
-            comparisonPaintId = null,
-        )
+        filterState.update {
+            it.copy(
+                ownedEquivalentsOnly = !it.ownedEquivalentsOnly,
+                comparisonPaintId = null,
+            )
+        }
     }
 
     fun cyclePaintStock(paint: PaintItem) {
@@ -291,14 +305,16 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun selectRecipe(recipeId: String) {
-        filterState.value = filterState.value.copy(
-            selectedRecipeId = recipeId,
-            selectedStepIndex = 0,
-        )
+        filterState.update {
+            it.copy(
+                selectedRecipeId = recipeId,
+                selectedStepIndex = 0,
+            )
+        }
     }
 
     fun selectRecipeStep(index: Int) {
-        filterState.value = filterState.value.copy(selectedStepIndex = index)
+        filterState.update { it.copy(selectedStepIndex = index) }
     }
 
     fun createRecipe(name: String, armyName: String, targetSurface: String) {
@@ -333,7 +349,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         )
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveRecipe(recipe)
-            filterState.value = filterState.value.copy(selectedRecipeId = id, selectedStepIndex = 0)
+            filterState.update { it.copy(selectedRecipeId = id, selectedStepIndex = 0) }
             postMessage("Created recipe ${recipe.name}")
         }
     }
@@ -362,7 +378,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         val updated = recipe.copy(steps = recipe.steps + newStep)
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveRecipe(updated)
-            filterState.value = filterState.value.copy(selectedStepIndex = updated.steps.lastIndex)
+            filterState.update { it.copy(selectedStepIndex = updated.steps.lastIndex) }
         }
     }
 
@@ -370,9 +386,9 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         val recipe = uiState.value.activeRecipe ?: return
         val reordered = RecipeDagEngine.reorderSteps(recipe.steps, fromIndex, toIndex)
         if (reordered == recipe.steps) return
+        filterState.update { it.copy(selectedStepIndex = toIndex) }
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveRecipe(recipe.copy(steps = reordered))
-            filterState.value = filterState.value.copy(selectedStepIndex = toIndex)
         }
     }
 
@@ -380,7 +396,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         val recipe = uiState.value.activeRecipe ?: return
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteRecipe(recipe.id)
-            filterState.value = filterState.value.copy(selectedRecipeId = null, selectedStepIndex = 0)
+            filterState.update { it.copy(selectedRecipeId = null, selectedStepIndex = 0) }
             postMessage("Deleted ${recipe.name}")
         }
     }
@@ -437,15 +453,15 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
             openPaywall()
             return
         }
-        modalState.value = modalState.value.copy(showAiSheet = true)
+        modalState.update { it.copy(showAiSheet = true) }
     }
 
     fun closeAiSheet() {
-        modalState.value = modalState.value.copy(showAiSheet = false)
+        modalState.update { it.copy(showAiSheet = false) }
     }
 
     fun runAiAdvisor(prompt: String, photo: Bitmap?) {
-        modalState.value = modalState.value.copy(aiLoading = true)
+        modalState.update { it.copy(aiLoading = true) }
         val snapshotPaints = uiState.value.paints
         val owned = snapshotPaints.filter { it.stockState.isOwned }
         viewModelScope.launch {
@@ -455,10 +471,12 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
                 allPaints = snapshotPaints,
                 photo = photo,
             )
-            modalState.value = modalState.value.copy(
-                aiLoading = false,
-                aiSuggestion = suggestion,
-            )
+            modalState.update {
+                it.copy(
+                    aiLoading = false,
+                    aiSuggestion = suggestion,
+                )
+            }
         }
     }
 
@@ -466,32 +484,36 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         val suggestion = modalState.value.aiSuggestion ?: return
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveRecipe(suggestion.suggestedRecipe)
-            filterState.value = filterState.value.copy(
-                mode = WorkbenchMode.RECIPES,
-                selectedRecipeId = suggestion.suggestedRecipe.id,
-                selectedStepIndex = 0,
-            )
-            modalState.value = modalState.value.copy(
-                showAiSheet = false,
-                snackbarMessage = "Saved AI recipe: ${suggestion.title}",
-            )
+            filterState.update {
+                it.copy(
+                    mode = WorkbenchMode.RECIPES,
+                    selectedRecipeId = suggestion.suggestedRecipe.id,
+                    selectedStepIndex = 0,
+                )
+            }
+            modalState.update {
+                it.copy(
+                    showAiSheet = false,
+                    snackbarMessage = "Saved AI recipe: ${suggestion.title}",
+                )
+            }
         }
     }
 
     fun openPaywall() {
-        modalState.value = modalState.value.copy(showPaywall = true)
+        modalState.update { it.copy(showPaywall = true) }
     }
 
     fun closePaywall() {
-        modalState.value = modalState.value.copy(showPaywall = false)
+        modalState.update { it.copy(showPaywall = false) }
     }
 
     fun openSettings() {
-        modalState.value = modalState.value.copy(showSettings = true)
+        modalState.update { it.copy(showSettings = true) }
     }
 
     fun closeSettings() {
-        modalState.value = modalState.value.copy(showSettings = false)
+        modalState.update { it.copy(showSettings = false) }
     }
 
     fun setDynamicColorEnabled(enabled: Boolean) {
@@ -502,6 +524,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setDebugProPreview(enabled: Boolean) {
         if (!BuildConfig.DEBUG) return
+        modalState.update { it.copy(debugProOverride = enabled) }
         viewModelScope.launch(Dispatchers.IO) {
             repository.setDebugProPreview(enabled)
         }
@@ -616,12 +639,12 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun clearSnackbar() {
-        modalState.value = modalState.value.copy(snackbarMessage = null)
+        modalState.update { it.copy(snackbarMessage = null) }
         billingManager.clearStatusMessage()
     }
 
     private fun postMessage(msg: String) {
-        modalState.value = modalState.value.copy(snackbarMessage = msg)
+        modalState.update { it.copy(snackbarMessage = msg) }
     }
 
     private suspend fun refreshWidget() {
@@ -647,7 +670,9 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
             emptyList()
         }
 
-        val isPro = data.billing.isPlayProActive || (BuildConfig.DEBUG && data.settings.debugProPreview)
+        val effectiveDebugPro = modals.debugProOverride ?: data.settings.debugProPreview
+        val isPro = data.billing.isPlayProActive || (BuildConfig.DEBUG && effectiveDebugPro)
+        val mergedSettings = data.settings.copy(debugProPreview = effectiveDebugPro)
 
         return CoatCraftUiState(
             mode = filters.mode,
@@ -666,7 +691,7 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
             comparisonPaintId = filters.comparisonPaintId,
             ownedEquivalentsOnly = filters.ownedEquivalentsOnly,
             selectedPaintMatches = matches,
-            settings = data.settings,
+            settings = mergedSettings,
             billingState = data.billing,
             tier = if (isPro) AppTier.PRO else AppTier.FREE,
             showPaywall = modals.showPaywall,

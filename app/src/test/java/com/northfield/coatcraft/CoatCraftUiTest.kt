@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.coatcraft.data.export.CoatCraftExporters
@@ -45,17 +46,20 @@ class CoatCraftUiTest {
     fun matrixSearchAndDeltaEMatchSheet_rendersAndCalibrates() {
         launchApp()
         composeRule.waitUntil(timeoutMillis = 10_000L) {
-            composeRule.onAllNodesWithTag("paint_card_gw_mephiston_red").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("paint_matrix_grid").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_paint_search").performTextReplacement("Mephiston")
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("paint_card_gw_mephiston_red").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("paint_card_gw_mephiston_red").assertIsDisplayed().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("delta_e_wheel_canvas").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("delta_e_wheel_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("input_calibrate_hex").performTextReplacement("#A31418")
-        composeRule.onNodeWithTag("btn_apply_hex").performClick()
+        composeRule.onNodeWithTag("input_calibrate_hex").performScrollTo().performTextReplacement("#A31418")
+        composeRule.onNodeWithTag("btn_apply_hex").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_close_match_sheet").performClick()
     }
 
@@ -91,7 +95,7 @@ class CoatCraftUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("switch_debug_pro_paywall").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("switch_debug_pro_paywall").performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_paywall").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
 
         composeRule.onNodeWithTag("tab_recipes").performClick()
@@ -102,12 +106,12 @@ class CoatCraftUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("btn_run_ai").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("input_ai_prompt").performTextReplacement("Crimson armor scheme")
-        composeRule.onNodeWithTag("btn_run_ai").performClick()
+        composeRule.onNodeWithTag("input_ai_prompt").performScrollTo().performTextReplacement("Crimson armor scheme")
+        composeRule.onNodeWithTag("btn_run_ai").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("btn_apply_ai_result").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_apply_ai_result").performClick()
+        composeRule.onNodeWithTag("btn_apply_ai_result").performScrollTo().performClick()
     }
 
     @Test
