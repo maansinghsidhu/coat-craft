@@ -89,7 +89,6 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("recipe_steps_list").performScrollToIndex(1)
         waitForTag("btn_step_down_0", vm)
         composeRule.onNodeWithTag("btn_step_down_0").performClick()
-        composeRule.mainClock.advanceTimeBy(300L)
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_army").assertIsDisplayed().performClick()
@@ -97,7 +96,7 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("army_summary_card").assertIsDisplayed()
         composeRule.onNodeWithTag("army_squads_list").performScrollToIndex(1)
         waitForTag("btn_inc_painted_squad_vanguard_intercessors", vm)
-        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performScrollTo().performClick()
     }
 
     @Test
@@ -106,21 +105,20 @@ class CoatCraftUiTest {
         waitForTag("btn_open_paywall", vm, timeoutMillis = 10_000L)
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
         waitForTag("switch_debug_pro_paywall", vm)
-        composeRule.mainClock.advanceTimeBy(300L)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_debug_pro_paywall").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 3_000L) {
             vm.uiState.value.tier == AppTier.PRO
         }
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
-        composeRule.mainClock.advanceTimeBy(300L)
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 3_000L) {
+            !vm.uiState.value.showPaywall
+        }
 
         composeRule.onNodeWithTag("tab_recipes").performClick()
         waitForTag("btn_open_ai", vm)
         composeRule.onNodeWithTag("btn_open_ai").performScrollTo().performClick()
         waitForTag("btn_run_ai", vm)
-        composeRule.mainClock.advanceTimeBy(300L)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_ai_prompt").performScrollTo().performTextReplacement("Crimson armor scheme")
         composeRule.onNodeWithTag("btn_run_ai").performScrollTo().performClick()

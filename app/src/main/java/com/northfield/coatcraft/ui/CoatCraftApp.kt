@@ -2,11 +2,13 @@
 
 package com.northfield.coatcraft.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -24,9 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -40,6 +39,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
@@ -291,25 +291,59 @@ private fun WorkbenchModeRow(
     activeMode: WorkbenchMode,
     onSelectMode: (WorkbenchMode) -> Unit,
 ) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        val modes = listOf(
-            Triple(WorkbenchMode.MATRIX, R.string.mode_matrix, Icons.Filled.GridView),
-            Triple(WorkbenchMode.RECIPES, R.string.mode_recipes, Icons.Filled.Layers),
-            Triple(WorkbenchMode.ARMY, R.string.mode_army, Icons.Filled.Shield),
-        )
-        modes.forEachIndexed { idx, (mode, labelRes, icon) ->
-            SegmentedButton(
-                selected = activeMode == mode,
-                onClick = { onSelectMode(mode) },
-                shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size),
-                icon = { Icon(icon, contentDescription = null) },
-                modifier = Modifier.testTag("tab_${mode.name.lowercase()}"),
-            ) {
-                Text(
-                    text = stringResource(labelRes),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+    val modes = listOf(
+        Triple(WorkbenchMode.MATRIX, R.string.mode_matrix, Icons.Filled.GridView),
+        Triple(WorkbenchMode.RECIPES, R.string.mode_recipes, Icons.Filled.Layers),
+        Triple(WorkbenchMode.ARMY, R.string.mode_army, Icons.Filled.Shield),
+    )
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            modes.forEach { (mode, labelRes, icon) ->
+                val isSelected = activeMode == mode
+                val container = if (isSelected) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                }
+                val contentColor = if (isSelected) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
+                Surface(
+                    onClick = { onSelectMode(mode) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = container,
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
+                        .semantics { selected = isSelected }
+                        .testTag("tab_${mode.name.lowercase()}"),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(imageVector = icon, contentDescription = null, tint = contentColor)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(labelRes),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         }
     }
