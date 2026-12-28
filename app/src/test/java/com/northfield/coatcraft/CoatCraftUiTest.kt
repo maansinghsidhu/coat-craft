@@ -32,6 +32,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w412dp-h915dp")
@@ -107,6 +108,39 @@ class CoatCraftUiTest {
     }
 
     @Test
+    fun viewModel_mutationsPersistThroughRoomAndFlows() {
+        val ctx = ApplicationProvider.getApplicationContext<CoatCraftApplication>()
+        val vm = CoatCraftViewModel(ctx)
+        val deadline = System.currentTimeMillis() + 10_000L
+        while (vm.uiState.value.paints.isEmpty() && System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(25L)
+        }
+        val meph = vm.uiState.value.paints.first { it.id == "gw_mephiston_red" }
+        vm.applyCalibratedHex(meph, "#A31418")
+        val sq = vm.uiState.value.squads.first { it.id == "squad_vanguard_intercessors" }
+        vm.adjustSquadStage(sq, "painted", 1)
+        val endWait = System.currentTimeMillis() + 10_000L
+        while (System.currentTimeMillis() < endWait) {
+            ShadowLooper.idleMainLooper()
+            val st = vm.uiState.value
+            val pOk = st.paints.firstOrNull { it.id == "gw_mephiston_red" }?.calibratedHex == "#A31418"
+            val sOk = st.squads.firstOrNull { it.id == "squad_vanguard_intercessors" }?.paintedModels == 6
+            if (pOk && sOk) break
+            Thread.sleep(25L)
+        }
+        val finalState = vm.uiState.value
+        assertEquals(
+            "#A31418",
+            finalState.paints.firstOrNull { it.id == "gw_mephiston_red" }?.calibratedHex,
+        )
+        assertEquals(
+            6,
+            finalState.squads.firstOrNull { it.id == "squad_vanguard_intercessors" }?.paintedModels,
+        )
+    }
+
+    @Test
     fun mainActivity_launchesWithoutCrashing() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         assertNotNull(controller.get())
@@ -152,7 +186,9 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("army_squads_list")
             .performScrollToNode(hasTestTag("btn_inc_painted_squad_vanguard_intercessors"))
         waitForTag("btn_inc_painted_squad_vanguard_intercessors", vm)
-        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors").performClick()
+        composeRule.onNodeWithTag("btn_inc_painted_squad_vanguard_intercessors")
+            .performScrollTo()
+            .performClick()
         waitForState(vm, "inc_painted_models") {
             vm.uiState.value.squads.firstOrNull {
                 it.id == "squad_vanguard_intercessors"
@@ -184,6 +220,7 @@ class CoatCraftUiTest {
         composeRule.onNodeWithTag("input_ai_prompt").performScrollTo().performTextReplacement("Crimson armor scheme")
         clickModalNode("btn_run_ai")
         waitForTag("btn_apply_ai_result", vm)
+        composeRule.onNodeWithTag("btn_apply_ai_result", useUnmergedTree = true).performScrollTo()
         clickModalNode("btn_apply_ai_result")
         waitForState(vm, "apply_ai_recipe") {
             !vm.uiState.value.showAiSheet &&
