@@ -1,0 +1,32 @@
+appId: com.northfield.coatcraft
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "paint_matrix_grid"
+- tapOn:
+    id: "input_paint_search"
+- inputText: "Mephiston"
+- hideKeyboard
+- assertVisible:
+    id: "paint_card_gw_mephiston_red"
+- tapOn:
+    id: "paint_card_gw_mephiston_red"
+- assertVisible:
+    id: "delta_e_wheel_canvas"
+- takeScreenshot: "01-crossbrand-match-wheel"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_hex"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_hex"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_match_sheet"
+    direction: UP
+- tapOn:
+    id: "btn_close_match_sheet"
+- assertVisible:
+    id: "paint_matrix_grid"
+- takeScreenshot: "01-calibrated-matrix"

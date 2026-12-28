@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,13 +20,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcraft.domain.color.ColorSpaceMath
 import com.northfield.coatcraft.domain.model.DeltaETier
-import com.northfield.coatcraft.ui.theme.BrassOchreAccent
 import com.northfield.coatcraft.ui.theme.MonoMetricStyle
-import com.northfield.coatcraft.ui.theme.OliveSuccess
-import com.northfield.coatcraft.ui.theme.PatinaTealAccent
 import java.util.Locale
 import kotlin.math.min
 
@@ -48,9 +45,9 @@ fun DeltaEWheelCanvas(
     val candidateColor = Color(ColorSpaceMath.hexToColorInt(candidateHex))
     val trackColor = MaterialTheme.colorScheme.outlineVariant
     val ringColor = when (tier) {
-        DeltaETier.EXACT -> OliveSuccess
-        DeltaETier.CLOSE -> PatinaTealAccent
-        DeltaETier.SHIFT -> BrassOchreAccent
+        DeltaETier.EXACT -> MaterialTheme.colorScheme.tertiary
+        DeltaETier.CLOSE -> MaterialTheme.colorScheme.secondary
+        DeltaETier.SHIFT -> MaterialTheme.colorScheme.primary
         DeltaETier.DISTANT -> MaterialTheme.colorScheme.error
     }
     val closenessFraction = (1f - (deltaE.toFloat() / 20f)).coerceIn(0.08f, 1f)
@@ -74,17 +71,27 @@ fun DeltaEWheelCanvas(
             closenessFraction = closenessFraction,
         )
         Row(
-            modifier = Modifier.fillMaxWidth().height(36.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = targetLabel, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                Text(
+                    text = targetLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(text = targetHex, style = MonoMetricStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(text = deltaText, style = MonoMetricStyle, color = ringColor)
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                Text(text = candidateLabel, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                Text(
+                    text = candidateLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(text = candidateHex, style = MonoMetricStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

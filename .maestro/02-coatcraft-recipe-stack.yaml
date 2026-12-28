@@ -1,0 +1,26 @@
+appId: com.northfield.coatcraft
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    id: "tab_recipes"
+- assertVisible:
+    id: "layered_coat_stack_canvas"
+- takeScreenshot: "02-recipe-stack-canvas"
+- scrollUntilVisible:
+    element:
+      id: "btn_step_down_0"
+    direction: DOWN
+- tapOn:
+    id: "btn_step_down_0"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_coat"
+    direction: UP
+- tapOn:
+    id: "btn_add_coat"
+- assertVisible:
+    id: "btn_save_coat_step"
+- tapOn:
+    id: "btn_cancel_coat_step"
+- takeScreenshot: "02-recipe-reordered"
