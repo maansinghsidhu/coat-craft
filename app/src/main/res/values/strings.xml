@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Army Backlog</string>
+    <string name="widget_description">Track painted miniatures and owned paint pots from your home screen.</string>
+    <string name="shortcut_store_lookup_short">Owned Check</string>
+    <string name="shortcut_store_lookup_long">Do I Own This Paint? Store Lookup</string>
+    <string name="shortcut_recipe_short">Recipe Stack</string>
+    <string name="shortcut_recipe_long">Open Layered Recipe Workbench</string>
+
+    <string name="bench_title">CoatCraft Workbench</string>
+    <string name="bench_subtitle">%1$d owned · %2$d wishlist</string>
+    <string name="mode_matrix">Matrix</string>
+    <string name="mode_recipes">Recipes</string>
+    <string name="mode_army">Army</string>
+    <string name="action_store_lookup">Do I Own This?</string>
+    <string name="action_settings">Bench Settings</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Search paint name, brand, or SKU…</string>
+    <string name="filter_all_brands">All Brands</string>
+    <string name="filter_all_stock">All Stock</string>
+    <string name="filter_owned_only">Owned Only</string>
+    <string name="filter_shopping_list">Shop List</string>
+    <string name="stock_full">Full</string>
+    <string name="stock_low">Low</string>
+    <string name="stock_empty">Empty</string>
+    <string name="stock_wishlist">Wishlist</string>
+    <string name="stock_unowned">Not Owned</string>
+
+    <string name="finish_base">Base</string>
+    <string name="finish_layer">Layer</string>
+    <string name="finish_shade">Wash</string>
+    <string name="finish_contrast">Speedpaint</string>
+    <string name="finish_metallic">Metallic</string>
+    <string name="finish_technical">Technical</string>
+
+    <string name="matrix_empty_title">No paints match your filter</string>
+    <string name="matrix_empty_body">Clear your search query or switch brands to view the full swatch ledger.</string>
+    <string name="action_reset_filters">Reset Filters</string>
+    <string name="action_add_custom_paint">Add Custom Paint</string>
+
+    <string name="sheet_match_title">ΔE2000 Cross-Brand Match</string>
+    <string name="sheet_stock_label">Pot Stock State</string>
+    <string name="sheet_calibrate_label">Calibrate Swatch Hex</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (e.g. #8F1A1A)</string>
+    <string name="action_apply_hex">Apply Calibration</string>
+    <string name="action_reset_hex">Reset Factory Hex</string>
+    <string name="sheet_equivalents_title">Closest Equivalents (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Show owned equivalents only</string>
+    <string name="delta_e_exact">Exact Match</string>
+    <string name="delta_e_close">Close Equivalent</string>
+    <string name="delta_e_shift">Noticeable Shift</string>
+    <string name="delta_e_distant">Accent / Distant</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Calibrated</string>
+    <string name="action_close">Close</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="recipes_header">Layered Recipe Cards</string>
+    <string name="action_new_recipe">New Recipe</string>
+    <string name="action_ai_importer">AI Scheme</string>
+    <string name="action_export_shopping_list">Export Shop List</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="recipes_empty_title">No recipe cards yet</string>
+    <string name="recipes_empty_body">Build a primer-to-highlight coat stack or generate one with Gemini AI.</string>
+    <string name="recipe_steps_count">%1$d coats · %2$d missing</string>
+    <string name="recipe_add_coat">Add Coat Step</string>
+    <string name="recipe_move_up">Move coat up</string>
+    <string name="recipe_move_down">Move coat down</string>
+    <string name="recipe_mix_ratio">Mix Ratio %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro unlocks custom mix ratios &amp; illustrated PDF guides.</string>
+
+    <string name="stage_primer">Primer</string>
+    <string name="stage_base">Base</string>
+    <string name="stage_wash">Wash</string>
+    <string name="stage_drybrush">Drybrush</string>
+    <string name="stage_highlight">Highlight</string>
+    <string name="stage_glaze">Glaze</string>
+    <string name="stage_technical">Technical</string>
+
+    <string name="dialog_new_recipe_title">Create Recipe Card</string>
+    <string name="field_recipe_name">Recipe Name (e.g. Grimdark Brass Armor)</string>
+    <string name="field_army_name">Army / Faction</string>
+    <string name="field_target_surface">Target Surface (Armor, Cloak, Skin)</string>
+    <string name="dialog_add_step_title">Add Coat Layer</string>
+    <string name="field_paint_picker">Select Paint from Catalog</string>
+    <string name="field_dilution_note">Thinning / Technique Note</string>
+
+    <string name="army_header">Army Backlog Tracker</string>
+    <string name="action_new_squad">Add Squad</string>
+    <string name="action_export_pdf">PDF Guide</string>
+    <string name="action_export_zip">Backup ZIP</string>
+    <string name="army_empty_title">No army squads tracked</string>
+    <string name="army_empty_body">Add your first unit batch to track primed, basecoated, and finished models.</string>
+    <string name="army_progress_summary">%1$d / %2$d painted (%3$d%%)</string>
+    <string name="army_velocity_pro">Weekly velocity: %1$.1f models/wk · %2$d in backlog</string>
+    <string name="army_stage_primed">Primed</string>
+    <string name="army_stage_basecoated">Basecoated</string>
+    <string name="army_stage_shaded">Shaded</string>
+    <string name="army_stage_painted">Finished</string>
+    <string name="dialog_new_squad_title">Add Army Squad</string>
+    <string name="field_squad_name">Squad Name (e.g. 10x Intercessors)</string>
+    <string name="field_target_models">Target Model Count</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash Paint Advisor</string>
+    <string name="ai_mode_rack">Rack Photo Importer</string>
+    <string name="ai_mode_scheme">Owned-Paint Scheme</string>
+    <string name="ai_prompt_hint">Describe miniature or capture rack photo…</string>
+    <string name="action_capture_photo">Capture Photo</string>
+    <string name="action_run_ai">Analyze with Gemini</string>
+    <string name="action_apply_ai_result">Apply to Workbench</string>
+    <string name="ai_offline_badge">Offline Preview Mode</string>
+    <string name="ai_live_badge">Live Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">Unlock CoatCraft Pro</string>
+    <string name="paywall_subtitle">AI rack &amp; scheme advisor, cloud sync, mix ratios, and illustrated PDF guides.</string>
+    <string name="plan_monthly_title">Monthly Studio</string>
+    <string name="plan_monthly_price">$3.99 / month</string>
+    <string name="plan_yearly_title">Annual Bench Pass</string>
+    <string name="plan_yearly_price">$24.99 / year</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_lifetime_title">Lifetime Guild Unlock</string>
+    <string name="plan_lifetime_price">$49.99 once</string>
+    <string name="action_subscribe_now">Continue with Google Play</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+
+    <string name="settings_title">Bench Settings &amp; Sync</string>
+    <string name="settings_dynamic_color">Material You Dynamic Colors</string>
+    <string name="settings_cloud_sync">Cloud Sync (Google + Firestore)</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="settings_debug_pro_preview">Debug Pro Preview (Offline QA)</string>
+    <string name="settings_import_csv">Import Inventory CSV</string>
+    <string name="settings_privacy_note" formatted="false">100% offline-capable. Sync and AI are optional.</string>
+
+    <string name="widget_empty_army">Tap to add your first army squad</string>
+    <string name="widget_models_fmt">%1$d / %2$d painted</string>
+    <string name="widget_pots_fmt">%1$d pots owned</string>
+</resources>

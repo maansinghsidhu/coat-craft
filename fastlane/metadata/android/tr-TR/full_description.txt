@@ -1,0 +1,15 @@
+CoatCraft, minyatür boyalarını takip etmek, markalar arası tam eşdeğerler bulmak, katmanlı tarif yığınları oluşturmak ve ordu beklogunuzu bitirmek için tasarlanmış çevrimdışı öncelikli masa üstü hobi tezgahınızdır.
+
+TEMEL ÇEVRİMDIŞI ÖZELLİKLER (SONSUZA KADAR ÜCRETSİZ, REKLAM YOK, ZORUNLU GİRİŞ YOK)
+• CIE ΔE2000 Algısal Boya Eşleştirici: Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK 3. Nesil ve Monument Pro Acryl boyalarını kalibre edilmiş görsel kartela tekerlekleriyle karşılaştırın.
+• Manuel Kartela Kalibrasyonu: Yanlış fabrika hex kartelalarını kendi kalibre edilmiş hex kodunuzla geçersiz kılın ve halihazırda sahip olduğunuz boyalarla eşleştirin.
+• Kutu Stoğu ve Alışveriş Listesi: Tek dokunuşla Dolu, Az, Boş ve İstek Listesi durumlarını değiştirin ve paylaşılabilir alışveriş listeleri veya formül güvenli CSV yedekleri dışarı aktarın.
+• Katmanlı Tarif Çalışma Tezgahı: İnteraktif katmanlı boya görselleştiricisi ve yeniden sıralanabilir adımlarla astar -> baz -> yıkama -> kuru fırça -> vurgu yığınları oluşturun.
+• Ordu Beklogu Takipçisi ve Hızlı Bakış Widget'ı: Müfreze başına Astar Atılmış, Baz Atılmış, Gölgelenmiş ve Tamamlanmış model sayılarını takip edin, ayrıca bir Ana Ekran widget'ı ve anında "Buna Sahip miyim?" kısayolu.
+
+COATCRAFT PRO (İSTEĞE BAĞLI YÜKSELTME)
+• Gemini 2.5 Flash Boya Danışmanı: Bir fotoğraftan boya raflarını tanımlayın veya envanterinizde zaten Sahip Olunan işaretlenmiş boyaları kullanarak adım adım minyatür tarifleri oluşturun.
+• Çoklu Cihaz Bulut Senkronizasyonu: Telefon ve tablet arasında isteğe bağlı Google ile Oturum Açma ve şifreli Firestore tezgah senkronizasyonu.
+• Resimli PDF Ordu Kılavuzları ve Tam CSV/JSON Yedekleme ZIP'leri + özel boya karışım oranları.
+
+Gizlilik Sözü: Sıfır reklam, sıfır takip SDK'sı ve %100 çevrimdışı çekirdek operasyon.

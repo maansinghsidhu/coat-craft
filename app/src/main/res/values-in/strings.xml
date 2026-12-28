@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Cadangan Pasukan</string>
+    <string name="widget_description">Jejaki miniatur dicat dan botol cat dari skrin utama anda.</string>
+    <string name="shortcut_store_lookup_short">Semak Milik</string>
+    <string name="shortcut_store_lookup_long">Adakah Saya Memiliki Cat Ini? Carian Kedai</string>
+    <string name="shortcut_recipe_short">Timbunan Resipi</string>
+    <string name="shortcut_recipe_long">Buka Meja Kerja Resipi Berlapis</string>
+
+    <string name="bench_title">Meja Kerja CoatCraft</string>
+    <string name="bench_subtitle">%1$d dimiliki · %2$d senarai hajat</string>
+    <string name="mode_matrix">Matriks</string>
+    <string name="mode_recipes">Resipi</string>
+    <string name="mode_army">Pasukan</string>
+    <string name="action_store_lookup">Adakah Saya Memilikinya?</string>
+    <string name="action_settings">Tetapan Meja</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Cari nama cat, jenama, atau SKU…</string>
+    <string name="filter_all_brands">Semua Jenama</string>
+    <string name="filter_all_stock">Semua Stok</string>
+    <string name="filter_owned_only">Dimiliki Sahaja</string>
+    <string name="filter_shopping_list">Senarai Beli-belah</string>
+    <string name="stock_full">Penuh</string>
+    <string name="stock_low">Rendah</string>
+    <string name="stock_empty">Kosong</string>
+    <string name="stock_wishlist">Senarai Hajat</string>
+    <string name="stock_unowned">Tidak Dimiliki</string>
+    <string name="finish_base">Asas</string>
+    <string name="finish_layer">Lapisan</string>
+    <string name="finish_shade">Basuh</string>
+    <string name="finish_contrast">Cat Pantas</string>
+    <string name="finish_metallic">Logam</string>
+    <string name="finish_technical">Teknikal</string>
+
+    <string name="matrix_empty_title">Tiada cat sepadan dengan penapis anda</string>
+    <string name="matrix_empty_body">Kosongkan carian anda atau tukar jenama untuk melihat lejar swatch penuh.</string>
+    <string name="action_reset_filters">Tetapkan Semula Penapis</string>
+    <string name="action_add_custom_paint">Tambah Cat Tersuai</string>
+
+    <string name="sheet_match_title">Padanan Silang Jenama ΔE2000</string>
+    <string name="sheet_stock_label">Keadaan Stok Botol</string>
+    <string name="sheet_calibrate_label">Kalibrasi Hex Swatch</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (cth. #8F1A1A)</string>
+    <string name="action_apply_hex">Gunakan Kalibrasi</string>
+    <string name="action_reset_hex">Tetapkan Semula Hex Kilang</string>
+    <string name="sheet_equivalents_title">Setara Terdekat (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Tunjukkan setara dimiliki sahaja</string>
+    <string name="delta_e_exact">Padanan Sebenar</string>
+    <string name="delta_e_close">Setara Dekat</string>
+    <string name="delta_e_shift">Peralihan Ketara</string>
+    <string name="delta_e_distant">Aksen / Jauh</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Dikalibrasi</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Padam</string>
+
+    <string name="recipes_header">Kad Resipi Berlapis</string>
+    <string name="action_new_recipe">Resipi Baharu</string>
+    <string name="action_ai_importer">Skim AI</string>
+    <string name="action_export_shopping_list">Eksport Senarai Beli-belah</string>
+    <string name="action_export_csv">Eksport CSV</string>
+    <string name="recipes_empty_title">Tiada kad resipi lagi</string>
+    <string name="recipes_empty_body">Bina timbunan lapisan asas-ke-sorotan atau jana satu dengan Gemini AI.</string>
+    <string name="recipe_steps_count">%1$d lapisan · %2$d hilang</string>
+    <string name="recipe_add_coat">Tambah Langkah Lapisan</string>
+    <string name="recipe_move_up">Gerakkan lapisan ke atas</string>
+    <string name="recipe_move_down">Gerakkan lapisan ke bawah</string>
+    <string name="recipe_mix_ratio">Nisbah Campuran %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro membuka kunci nisbah campuran tersuai &amp; panduan PDF bergambar.</string>
+
+    <string name="stage_primer">Primer</string>
+    <string name="stage_base">Asas</string>
+    <string name="stage_wash">Basuh</string>
+    <string name="stage_drybrush">Berus Kering</string>
+    <string name="stage_highlight">Sorotan</string>
+    <string name="stage_glaze">Kilat</string>
+    <string name="stage_technical">Teknikal</string>
+
+    <string name="dialog_new_recipe_title">Cipta Kad Resipi</string>
+    <string name="field_recipe_name">Nama Resipi (cth. Perisai Gangsa Gelap)</string>
+    <string name="field_army_name">Pasukan / Faksi</string>
+    <string name="field_target_surface">Permukaan Sasaran (Perisai, Jubah, Kulit)</string>
+    <string name="dialog_add_step_title">Tambah Lapisan Cat</string>
+    <string name="field_paint_picker">Pilih Cat dari Katalog</string>
+    <string name="field_dilution_note">Nota Pencairan / Teknik</string>
+
+    <string name="army_header">Penjejak Cadangan Pasukan</string>
+    <string name="action_new_squad">Tambah Skuad</string>
+    <string name="action_export_pdf">Panduan PDF</string>
+    <string name="action_export_zip">ZIP Sandaran</string>
+    <string name="army_empty_title">Tiada skuad pasukan dijejak</string>
+    <string name="army_empty_body">Tambah kumpulan unit pertama anda untuk menjejaki model diprimer, asas, dan siap.</string>
+    <string name="army_progress_summary">%1$d / %2$d dicat (%3$d%%)</string>
+    <string name="army_velocity_pro">Halaju mingguan: %1$.1f model/minggu · %2$d dalam cadangan</string>
+    <string name="army_stage_primed">Diprimer</string>
+    <string name="army_stage_basecoated">Dilapisi Asas</string>
+    <string name="army_stage_shaded">Disuluh</string>
+    <string name="army_stage_painted">Selesai</string>
+    <string name="dialog_new_squad_title">Tambah Skuad Pasukan</string>
+    <string name="field_squad_name">Nama Skuad (cth. 10x Intercessor)</string>
+    <string name="field_target_models">Sasaran Bilangan Model</string>
+
+    <string name="ai_sheet_title">Penasihat Cat Gemini 2.5 Flash</string>
+    <string name="ai_mode_rack">Pengeimport Foto Rak</string>
+    <string name="ai_mode_scheme">Skim Cat Dimiliki</string>
+    <string name="ai_prompt_hint">Huraikan miniatur atau tangkap foto rak…</string>
+    <string name="action_capture_photo">Ambil Foto</string>
+    <string name="action_run_ai">Analisis dengan Gemini</string>
+    <string name="action_apply_ai_result">Gunakan pada Meja Kerja</string>
+    <string name="ai_offline_badge">Mod Pratonton Luar Talian</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Langsung</string>
+
+    <string name="paywall_title">Buka Kunci CoatCraft Pro</string>
+    <string name="paywall_subtitle">Penasihat rak &amp; skim AI, pautan awan, nisbah campuran, dan panduan PDF bergambar.</string>
+    <string name="plan_monthly_title">Studio Bulanan</string>
+    <string name="plan_monthly_price">$3.99 / bulan</string>
+    <string name="plan_yearly_title">Pas Meja Tahunan</string>
+    <string name="plan_yearly_price">$24.99 / tahun</string>
+    <string name="plan_yearly_badge">NILAI TERBAIK</string>
+    <string name="plan_lifetime_title">Buka Kunci Persatuan Sepanjang Hayat</string>
+    <string name="plan_lifetime_price">$49.99 sekali</string>
+    <string name="action_subscribe_now">Teruskan dengan Google Play</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+
+    <string name="settings_title">Tetapan &amp; Pautan Meja</string>
+    <string name="settings_dynamic_color">Warna Dinamik Material You</string>
+    <string name="settings_cloud_sync">Pautan Awan (Google + Firestore)</string>
+    <string name="action_sign_in_google">Log masuk dengan Google</string>
+    <string name="action_sync_now">Paut Sekarang</string>
+    <string name="action_sign_out">Log Keluar</string>
+    <string name="settings_debug_pro_preview">Nyahpepijat Pratonton Pro (QA Luar Talian)</string>
+    <string name="settings_import_csv">Import CSV Inventori</string>
+    <string name="settings_privacy_note" formatted="false">100% berkemampuan luar talian. Pautan dan AI adalah pilihan.</string>
+
+    <string name="widget_empty_army">Ketik untuk menambah skuad pasukan pertama anda</string>
+    <string name="widget_models_fmt">%1$d / %2$d dicat</string>
+    <string name="widget_pots_fmt">%1$d botol dimiliki</string>
+</resources>

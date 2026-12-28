@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Ordu Beklogu</string>
+    <string name="widget_description">Ana ekranınızdan boyanmış minyatürleri ve sahip olduğunuz boya kutularını takip edin.</string>
+    <string name="shortcut_store_lookup_short">Sahip Olunan Kontrolü</string>
+    <string name="shortcut_store_lookup_long">Bu Boyaya Sahip miyim? Mağaza Araması</string>
+    <string name="shortcut_recipe_short">Tarif Yığını</string>
+    <string name="shortcut_recipe_long">Katmanlı Tarif Çalışma Tezgahını Aç</string>
+
+    <string name="bench_title">CoatCraft Çalışma Tezgahı</string>
+    <string name="bench_subtitle">%1$d sahip olunan · %2$d istek listesi</string>
+    <string name="mode_matrix">Matris</string>
+    <string name="mode_recipes">Tarifler</string>
+    <string name="mode_army">Ordu</string>
+    <string name="action_store_lookup">Buna Sahip miyim?</string>
+    <string name="action_settings">Tezgah Ayarları</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Boya adı, marka veya SKU ara…</string>
+    <string name="filter_all_brands">Tüm Markalar</string>
+    <string name="filter_all_stock">Tüm Stoklar</string>
+    <string name="filter_owned_only">Yalnızca Sahip Olunanlar</string>
+    <string name="filter_shopping_list">Alışveriş Listesi</string>
+    <string name="stock_full">Dolu</string>
+    <string name="stock_low">Az</string>
+    <string name="stock_empty">Boş</string>
+    <string name="stock_wishlist">İstek Listesi</string>
+    <string name="stock_unowned">Sahip Olunmayan</string>
+
+    <string name="finish_base">Baz</string>
+    <string name="finish_layer">Katman</string>
+    <string name="finish_shade">Yıkama</string>
+    <string name="finish_contrast">Speedpaint</string>
+    <string name="finish_metallic">Metalik</string>
+    <string name="finish_technical">Teknik</string>
+
+    <string name="matrix_empty_title">Filtrenizle eşleşen boya yok</string>
+    <string name="matrix_empty_body">Tam kartela defterini görmek için arama sorgunuzu temizleyin veya markaları değiştirin.</string>
+    <string name="action_reset_filters">Filtreleri Sıfırla</string>
+    <string name="action_add_custom_paint">Özel Boya Ekle</string>
+
+    <string name="sheet_match_title">ΔE2000 Markalar Arası Eşleşme</string>
+    <string name="sheet_stock_label">Kutu Stok Durumu</string>
+    <string name="sheet_calibrate_label">Kartela Hex\'ini Kalibre Et</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (örn. #8F1A1A)</string>
+    <string name="action_apply_hex">Kalibrasyonu Uygula</string>
+    <string name="action_reset_hex">Fabrika Hex\'ini Sıfırla</string>
+    <string name="sheet_equivalents_title">En Yakın Eşdeğerler (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Yalnızca sahip olunan eşdeğerleri göster</string>
+    <string name="delta_e_exact">Tam Eşleşme</string>
+    <string name="delta_e_close">Yakın Eşdeğer</string>
+    <string name="delta_e_shift">Fark Edilir Kayma</string>
+    <string name="delta_e_distant">Vurgu / Uzak</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Kalibre Edildi</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+
+    <string name="recipes_header">Katmanlı Tarif Kartları</string>
+    <string name="action_new_recipe">Yeni Tarif</string>
+    <string name="action_ai_importer">Yapay Zeka Şeması</string>
+    <string name="action_export_shopping_list">Alışveriş Listesini Dışarı Aktar</string>
+    <string name="action_export_csv">CSV Dışarı Aktar</string>
+    <string name="recipes_empty_title">Henüz tarif kartı yok</string>
+    <string name="recipes_empty_body">Bir astar-vurgu katman yığını oluşturun veya Gemini Yapay Zeka ile bir tane oluşturun.</string>
+    <string name="recipe_steps_count">%1$d katman · %2$d eksik</string>
+    <string name="recipe_add_coat">Katman Adımı Ekle</string>
+    <string name="recipe_move_up">Katmanı yukarı taşı</string>
+    <string name="recipe_move_down">Katmanı aşağı taşı</string>
+    <string name="recipe_mix_ratio">Karışım Oranı %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro, özel karışım oranlarını ve resimli PDF kılavuzlarını açar.</string>
+
+    <string name="stage_primer">Astar</string>
+    <string name="stage_base">Baz</string>
+    <string name="stage_wash">Yıkama</string>
+    <string name="stage_drybrush">Kuru Fırça</string>
+    <string name="stage_highlight">Vurgu</string>
+    <string name="stage_glaze">Glaze</string>
+    <string name="stage_technical">Teknik</string>
+
+    <string name="dialog_new_recipe_title">Tarif Kartı Oluştur</string>
+    <string name="field_recipe_name">Tarif Adı (örn. Grimdark Pirinç Zırh)</string>
+    <string name="field_army_name">Ordu / Birlik</string>
+    <string name="field_target_surface">Hedef Yüzey (Zırh, Pelerin, Ten)</string>
+    <string name="dialog_add_step_title">Boya Katmanı Ekle</string>
+    <string name="field_paint_picker">Katalogdan Boya Seç</string>
+    <string name="field_dilution_note">İnceltme / Teknik Notu</string>
+
+    <string name="army_header">Ordu Beklogu Takipçisi</string>
+    <string name="action_new_squad">Müfreze Ekle</string>
+    <string name="action_export_pdf">PDF Kılavuzu</string>
+    <string name="action_export_zip">Yedek ZIP</string>
+    <string name="army_empty_title">Takip edilen ordu müfrezesi yok</string>
+    <string name="army_empty_body">Astarı atılmış, baz boyası yapılmış ve bitmiş modelleri takip etmek için ilk birim partinizi ekleyin.</string>
+    <string name="army_progress_summary">%1$d / %2$d boyandı (%3$d%%)</string>
+    <string name="army_velocity_pro">Haftalık hız: %1$.1f model/hf · beklogda %2$d</string>
+    <string name="army_stage_primed">Astarlandı</string>
+    <string name="army_stage_basecoated">Baz Atıldı</string>
+    <string name="army_stage_shaded">Gölgelendi</string>
+    <string name="army_stage_painted">Tamamlandı</string>
+    <string name="dialog_new_squad_title">Ordu Müfrezesi Ekle</string>
+    <string name="field_squad_name">Müfreze Adı (örn. 10x Intercessor)</string>
+    <string name="field_target_models">Hedef Model Sayısı</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash Boya Danışmanı</string>
+    <string name="ai_mode_rack">Raf Fotoğrafı İçe Aktarıcısı</string>
+    <string name="ai_mode_scheme">Sahip Olunan Boya Şeması</string>
+    <string name="ai_prompt_hint">Minyatürü veya raf fotoğrafını tanımlayın…</string>
+    <string name="action_capture_photo">Fotoğraf Çek</string>
+    <string name="action_run_ai">Gemini ile Analiz Et</string>
+    <string name="action_apply_ai_result">Çalışma Tezgahına Uygula</string>
+    <string name="ai_offline_badge">Çevrimdışı Önizleme Modu</string>
+    <string name="ai_live_badge">Canlı Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">CoatCraft Pro\'nun Kilidini Aç</string>
+    <string name="paywall_subtitle">Yapay zeka raf ve şema danışmanı, bulut senkronizasyonu, karışım oranları ve resimli PDF kılavuzları.</string>
+    <string name="plan_monthly_title">Aylık Stüdyo</string>
+    <string name="plan_monthly_price">$3.99 / ay</string>
+    <string name="plan_yearly_title">Yıllık Tezgah Kartı</string>
+    <string name="plan_yearly_price">$24.99 / yıl</string>
+    <string name="plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="plan_lifetime_title">Ömür Boyu Lonca Kilidi</string>
+    <string name="plan_lifetime_price">$49.99 tek seferlik</string>
+    <string name="action_subscribe_now">Google Play ile Devam Et</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+
+    <string name="settings_title">Tezgah Ayarları ve Senkronizasyon</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renkleri</string>
+    <string name="settings_cloud_sync">Bulut Senkronizasyonu (Google + Firestore)</string>
+    <string name="action_sign_in_google">Google ile oturum aç</string>
+    <string name="action_sync_now">Şimdi Senkronize Et</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="settings_debug_pro_preview">Pro Önizlemesinde Hata Ayıkla (Çevrimdışı QA)</string>
+    <string name="settings_import_csv">Envanter CSV\'sini İçe Aktar</string>
+    <string name="settings_privacy_note" formatted="false">%100 çevrimdışı çalışabilir. Senkronizasyon ve yapay zeka isteğe bağlıdır.</string>
+
+    <string name="widget_empty_army">İlk ordu müfrezenizi eklemek için dokunun</string>
+    <string name="widget_models_fmt">%1$d / %2$d boyandı</string>
+    <string name="widget_pots_fmt">%1$d kutu sahibiz</string>
+</resources>

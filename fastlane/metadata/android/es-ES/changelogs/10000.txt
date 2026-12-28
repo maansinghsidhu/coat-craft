@@ -1,0 +1,6 @@
+Lanzamiento inicial v1.0.0 de CoatCraft:
+• Más de 75 pinturas para miniaturas en Citadel, Vallejo, Army Painter, AK 3rd Gen y Pro Acryl
+• Comparador cruzado exacto CIE ΔE2000 con calibración manual de hex
+• Banco de recetas por capas interactivo y rastreador de backlog de ejército
+• Widget de pantalla de inicio Glance y acceso directo "¿Tengo esta?"
+• Nivel Pro opcional con asesor de esquemas Gemini 2.5 Flash, guías PDF y sincronización en la nube

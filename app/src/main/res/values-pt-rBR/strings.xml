@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft Backlog do Exército</string>
+    <string name="widget_description">Rastreie miniaturas pintadas e potes de tinta direto da tela inicial.</string>
+    <string name="shortcut_store_lookup_short">Tenho?</string>
+    <string name="shortcut_store_lookup_long">Tenho esta tinta? Consulta na loja</string>
+    <string name="shortcut_recipe_short">Pilha de Receitas</string>
+    <string name="shortcut_recipe_long">Abrir Bancada de Receitas em Camadas</string>
+
+    <string name="bench_title">Bancada CoatCraft</string>
+    <string name="bench_subtitle">%1$d possuidas · %2$d na lista de desejos</string>
+    <string name="mode_matrix">Matriz</string>
+    <string name="mode_recipes">Receitas</string>
+    <string name="mode_army">Exército</string>
+    <string name="action_store_lookup">Tenho esta?</string>
+    <string name="action_settings">Ajustes da Bancada</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">Pesquisar nome, marca ou código…</string>
+    <string name="filter_all_brands">Todas as marcas</string>
+    <string name="filter_all_stock">Todo o estoque</string>
+    <string name="filter_owned_only">Apenas possuídas</string>
+    <string name="filter_shopping_list">Lista de compras</string>
+    <string name="stock_full">Cheio</string>
+    <string name="stock_low">Baixo</string>
+    <string name="stock_empty">Vazio</string>
+    <string name="stock_wishlist">Desejos</string>
+    <string name="stock_unowned">Não possui</string>
+
+    <string name="finish_base">Base</string>
+    <string name="finish_layer">Camada</string>
+    <string name="finish_shade">Sombra</string>
+    <string name="finish_contrast">Speedpaint</string>
+    <string name="finish_metallic">Metálico</string>
+    <string name="finish_technical">Técnico</string>
+
+    <string name="matrix_empty_title">Nenhuma tinta corresponde ao seu filtro</string>
+    <string name="matrix_empty_body">Limpe sua busca ou mude de marca para ver todo o catálogo de amostras.</string>
+    <string name="action_reset_filters">Redefinir filtros</string>
+    <string name="action_add_custom_paint">Adicionar tinta personalizada</string>
+
+    <string name="sheet_match_title">Equivalências de Marcas Cruzadas ΔE2000</string>
+    <string name="sheet_stock_label">Estado do pote</string>
+    <string name="sheet_calibrate_label">Calibrar Hex da amostra</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (ex: #8F1A1A)</string>
+    <string name="action_apply_hex">Aplicar calibração</string>
+    <string name="action_reset_hex">Redefinir Hex de fábrica</string>
+    <string name="sheet_equivalents_title">Equivalentes mais próximos (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">Mostrar apenas equivalentes possuídos</string>
+    <string name="delta_e_exact">Correspondência exata</string>
+    <string name="delta_e_close">Equivalente próximo</string>
+    <string name="delta_e_shift">Mudança perceptível</string>
+    <string name="delta_e_distant">Destaque / Distante</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">Calibrado</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+
+    <string name="recipes_header">Cartões de Receitas em Camadas</string>
+    <string name="action_new_recipe">Nova receita</string>
+    <string name="action_ai_importer">Esquema IA</string>
+    <string name="action_export_shopping_list">Exportar lista de compras</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="recipes_empty_title">Ainda não há cartões de receita</string>
+    <string name="recipes_empty_body">Monte uma pilha de camadas da primer à luz ou gere uma com Gemini IA.</string>
+    <string name="recipe_steps_count">%1$d camadas · %2$d faltando</string>
+    <string name="recipe_add_coat">Adicionar passo de camada</string>
+    <string name="recipe_move_up">Mover camada para cima</string>
+    <string name="recipe_move_down">Mover camada para baixo</string>
+    <string name="recipe_mix_ratio">Proporção de mistura %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro desbloqueia proporções personalizadas e guias em PDF ilustrados.</string>
+
+    <string name="stage_primer">Primer</string>
+    <string name="stage_base">Base</string>
+    <string name="stage_wash">Sombra</string>
+    <string name="stage_drybrush">Pincel seco</string>
+    <string name="stage_highlight">Luz</string>
+    <string name="stage_glaze">Glaze</string>
+    <string name="stage_technical">Técnico</string>
+
+    <string name="dialog_new_recipe_title">Criar cartão de receita</string>
+    <string name="field_recipe_name">Nome da receita (ex: Armadura de bronze sombrio)</string>
+    <string name="field_army_name">Exército / Facção</string>
+    <string name="field_target_surface">Superfície alvo (Armadura, Capa, Pele)</string>
+    <string name="dialog_add_step_title">Adicionar camada de tinta</string>
+    <string name="field_paint_picker">Selecionar tinta do catálogo</string>
+    <string name="field_dilution_note">Nota de diluição / técnica</string>
+
+    <string name="army_header">Rastreador de Backlog de Exército</string>
+    <string name="action_new_squad">Adicionar esquadrão</string>
+    <string name="action_export_pdf">Guia PDF</string>
+    <string name="action_export_zip">Backup ZIP</string>
+    <string name="army_empty_title">Nenhum esquadrão rastreado</string>
+    <string name="army_empty_body">Adicione seu primeiro lote de unidades para rastrear modelos primed, com base e finalizados.</string>
+    <string name="army_progress_summary">%1$d / %2$d pintados (%3$d%%)</string>
+    <string name="army_velocity_pro">Velocidade semanal: %1$.1f modelos/sem · %2$d no backlog</string>
+    <string name="army_stage_primed">Primed</string>
+    <string name="army_stage_basecoated">Com base</string>
+    <string name="army_stage_shaded">Sombreados</string>
+    <string name="army_stage_painted">Finalizados</string>
+    <string name="dialog_new_squad_title">Adicionar esquadrão de exército</string>
+    <string name="field_squad_name">Nome do esquadrão (ex: 10x Intercessors)</string>
+    <string name="field_target_models">Contagem alvo de modelos</string>
+
+    <string name="ai_sheet_title">Assessor de Tintas Gemini 2.5 Flash</string>
+    <string name="ai_mode_rack">Importador de expositor de tintas</string>
+    <string name="ai_mode_scheme">Esquema com tintas próprias</string>
+    <string name="ai_prompt_hint">Descreva a miniatura ou capture foto do expositor…</string>
+    <string name="action_capture_photo">Capturar foto</string>
+    <string name="action_run_ai">Analisar com Gemini</string>
+    <string name="action_apply_ai_result">Aplicar à bancada</string>
+    <string name="ai_offline_badge">Modo de prévia offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash ao vivo</string>
+
+    <string name="paywall_title">Desbloquear CoatCraft Pro</string>
+    <string name="paywall_subtitle">Assessor de IA para expositores e esquemas, sincronização na nuvem, proporções e guias PDF.</string>
+    <string name="plan_monthly_title">Estúdio Mensal</string>
+    <string name="plan_monthly_price">$3.99 / mês</string>
+    <string name="plan_yearly_title">Passe Anual da Bancada</string>
+    <string name="plan_yearly_price">$24.99 / ano</string>
+    <string name="plan_yearly_badge">MELHOR VALOR</string>
+    <string name="plan_lifetime_title">Desbloqueio Vitalício da Guilda</string>
+    <string name="plan_lifetime_price">$49.99 único</string>
+    <string name="action_subscribe_now">Continuar com o Google Play</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+
+    <string name="settings_title">Ajustes da Bancada e Sincronização</string>
+    <string name="settings_dynamic_color">Cores dinâmicas Material You</string>
+    <string name="settings_cloud_sync">Sincronização na nuvem (Google + Firestore)</string>
+    <string name="action_sign_in_google">Entrar com o Google</string>
+    <string name="action_sync_now">Sincronizar agora</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="settings_debug_pro_preview">Depurar prévia Pro (QA offline)</string>
+    <string name="settings_import_csv">Importar CSV de inventário</string>
+    <string name="settings_privacy_note" formatted="false">100% funcional offline. Sincronização e IA são opcionais.</string>
+
+    <string name="widget_empty_army">Toque para adicionar seu primeiro esquadrão</string>
+    <string name="widget_models_fmt">%1$d / %2$d pintados</string>
+    <string name="widget_pots_fmt">%1$d potes possuídos</string>
+</resources>

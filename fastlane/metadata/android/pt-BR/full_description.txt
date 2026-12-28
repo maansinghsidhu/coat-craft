@@ -1,0 +1,15 @@
+CoatCraft é sua bancada de hobby de miniaturas offline para rastrear tintas, encontrar equivalências exatas entre marcas, criar receitas em camadas e terminar seu exército.
+
+PRINCIPAIS RECURSOS OFFLINE (GRÁTIS PARA SEMPRE, SEM ANÚNCIOS, SEM LOGIN OBRIGATÓRIO)
+• Comparador de tintas CIE ΔE2000: Compare tintas da Citadel, Vallejo, Army Painter Fanatic e Speedpaint, AK 3rd Gen e Monument Pro Acryl com rodas de amostras visuais calibradas.
+• Calibração manual de amostras: Substitua amostras de fábrica imprecisas por seu próprio código hex calibrado e compare com tintas que você já possui.
+• Estoque de potes e lista de compras: Alterne estados Cheio, Baixo, Vazio e Desejos com um toque e exporte listas de compras ou backups CSV.
+• Bancada de receitas em camadas: Monte pilhas de camadas de primer -> base -> sombra -> pincel seco -> luz com um visualizador interativo.
+• Rastreador de backlog de exército e widget: Rastreie modelos Primed, com Base, Sombreados e Finalizados por esquadrão, mais widget de tela inicial.
+
+COATCRAFT PRO (ATUALIZAÇÃO OPCIONAL)
+• Assessor de tintas Gemini 2.5 Flash: Identifique expositores de tinta por foto ou gere receitas passo a passo usando apenas tintas que você já possui.
+• Sincronización en la nube multi-dispositivo: Login opcional com Google e Firestore criptografado.
+• Guias de pintura PDF ilustrados, backups ZIP completos e proporções de mistura personalizadas.
+
+Promessa de Privacidade: Sem anúncios, sem SDKs de rastreamento e operação 100% offline.

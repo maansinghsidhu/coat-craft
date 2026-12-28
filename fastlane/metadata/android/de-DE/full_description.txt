@@ -1,0 +1,15 @@
+CoatCraft ist deine Offline-Hobby-Werkbank für Tabletop-Miniaturen zum Verfolgen von Farben, Finden exakter markenübergreifender Äquivalente, Erstellen von Schichtrezepten und Abfertigen deines Armee-Backlogs.
+
+GRUNDLEGENDE OFFLINE-FUNKTIONEN (FÜR IMMER KOSTENLOS, KEINE WERBUNG, KEIN ANMELDEZWANG)
+• CIE ΔE2000 Perzeptueller Farbabgleich: Vergleiche Farben von Citadel, Vallejo, Army Painter Fanatic & Speedpaint, AK 3rd Gen und Monument Pro Acryl mit kalibrierten Farbfächern.
+• Manuelle Farbmuster-Kalibrierung: Ersetze ungenaue Fabrik-Hex-Werte durch deinen eigenen kalibrierten Hex-Code und gleiche mit vorhandenen Farben ab.
+• Topfbestand & Einkaufsliste: Schalte Voll-, Wenig-, Leer- und Wunschlisten-Status mit einem Tippen um und exportiere teilbare Einkaufslisten oder CSV-Backups.
+• Mehrschichtige Rezept-Werkbank: Erstelle Grundierung -> Basis -> Wash -> Trockenbürsten -> Akzent Stacks mit interaktivem Schicht-Visualisierer.
+• Armee-Backlog-Tracker & Widget: Verfolge grundierte, basierte, schattierte und fertige Modellanzahlen pro Trupp sowie ein Startbildschirm-Widget.
+
+COATCRAFT PRO (OPTIONALES UPGRADE)
+• Gemini 2.5 Flash Farbenberater: Identifiziere Farbregale per Foto oder generiere Schritt-für-Schritt-Miniaturrezepte nur mit bereits vorhandenen Farben.
+• Geräteübergreifender Cloud-Sync: Optionale Google-Anmeldung & verschlüsselter Firestore-Sync.
+• Bebilderte PDF-Armeeanleitungen, vollständige CSV/JSON-Backup-ZIPs & benutzerdefinierte Mischverhältnisse.
+
+Datenschutzversprechen: Keine Werbung, keine Tracking-SDKs und 100% Offline-Betrieb.

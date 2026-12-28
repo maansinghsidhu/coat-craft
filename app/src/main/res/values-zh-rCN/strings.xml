@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft 军队积压追踪</string>
+    <string name="widget_description">从桌面主屏幕追踪已涂装微缩模型与owned 漆 罐库存。</string>
+    <string name="shortcut_store_lookup_short">库存查询</string>
+    <string name="shortcut_store_lookup_long">我拥有这瓶漆吗？店内查询</string>
+    <string name="shortcut_recipe_short">配方堆栈</string>
+    <string name="shortcut_recipe_long">打开分层涂装配方工作台</string>
+
+    <string name="bench_title">CoatCraft 工作台</string>
+    <string name="bench_subtitle">拥有 %1$d · 心愿单 %2$d</string>
+    <string name="mode_matrix">矩阵</string>
+    <string name="mode_recipes">配方</string>
+    <string name="mode_army">军队</string>
+    <string name="action_store_lookup">我拥有吗？</string>
+    <string name="action_settings">工作台设置</string>
+    <string name="action_upgrade_pro">专业版</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">搜索油漆名称、品牌或SKU…</string>
+    <string name="filter_all_brands">全部品牌</string>
+    <string name="filter_all_stock">全部库存</string>
+    <string name="filter_owned_only">仅看拥有的</string>
+    <string name="filter_shopping_list">购物清单</string>
+    <string name="stock_full">满瓶</string>
+    <string name="stock_low">快用完</string>
+    <string name="stock_empty">空瓶</string>
+    <string name="stock_wishlist">心愿单</string>
+    <string name="stock_unowned">未拥有</string>
+
+    <string name="finish_base">底漆/基础色</string>
+    <string name="finish_layer">叠涂色</string>
+    <string name="finish_shade">洗液</string>
+    <string name="finish_contrast">速涂色</string>
+    <string name="finish_metallic">金属色</string>
+    <string name="finish_technical">特效色</string>
+
+    <string name="matrix_empty_title">没有油漆符合您的筛选条件</string>
+    <string name="matrix_empty_body">清除搜索条件或切换品牌以查看完整的色卡总账。</string>
+    <string name="action_reset_filters">重置筛选</string>
+    <string name="action_add_custom_paint">添加自定义油漆</string>
+
+    <string name="sheet_match_title">ΔE2000 跨品牌油漆匹配</string>
+    <string name="sheet_stock_label">漆罐库存状态</string>
+    <string name="sheet_calibrate_label">校准色卡十六进制码</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (例如 #8F1A1A)</string>
+    <string name="action_apply_hex">应用校准</string>
+    <string name="action_reset_hex">重置出厂HEX</string>
+    <string name="sheet_equivalents_title">最接近的替代色 (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">仅显示已拥有的替代色</string>
+    <string name="delta_e_exact">完全匹配</string>
+    <string name="delta_e_close">接近替代色</string>
+    <string name="delta_e_shift">可察觉色差</string>
+    <string name="delta_e_distant">点缀 / 较远</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">已校准</string>
+    <string name="action_close">关闭</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+
+    <string name="recipes_header">分层涂装配方卡</string>
+    <string name="action_new_recipe">新建配方</string>
+    <string name="action_ai_importer">AI 配色方案</string>
+    <string name="action_export_shopping_list">导出购物清单</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="recipes_empty_title">暂无配方卡</string>
+    <string name="recipes_empty_body">构建从底漆到高光的涂装堆栈，或使用 Gemini AI 生成。</string>
+    <string name="recipe_steps_count">%1$d 层 · 缺少 %2$d 瓶</string>
+    <string name="recipe_add_coat">添加涂层步骤</string>
+    <string name="recipe_move_up">向上移动涂层</string>
+    <string name="recipe_move_down">向下移动涂层</string>
+    <string name="recipe_mix_ratio">调配比例 %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">专业版解锁自定义调配比例与图解 PDF 指南。</string>
+
+    <string name="stage_primer">底漆</string>
+    <string name="stage_base">基础色</string>
+    <string name="stage_wash">阴影洗液</string>
+    <string name="stage_drybrush">干扫</string>
+    <string name="stage_highlight">高光</string>
+    <string name="stage_glaze">罩染色</string>
+    <string name="stage_technical">特效色</string>
+
+    <string name="dialog_new_recipe_title">创建配方卡</string>
+    <string name="field_recipe_name">配方名称 (例如：暗黑黄铜盔甲)</string>
+    <string name="field_army_name">军队 / 阵营</string>
+    <string name="field_target_surface">目标表面 (盔甲、斗篷、皮肤)</string>
+    <string name="dialog_add_step_title">添加涂层</string>
+    <string name="field_paint_picker">从目录选择油漆</string>
+    <string name="field_dilution_note">稀释 / 技法说明</string>
+
+    <string name="army_header">军队积压追踪器</string>
+    <string name="action_new_squad">添加小队</string>
+    <string name="action_export_pdf">PDF 指南</string>
+    <string name="action_export_zip">备份 ZIP</string>
+    <string name="army_empty_title">暂无追踪的军队小队</string>
+    <string name="army_empty_body">添加你的第一批单位，追踪已喷底漆、已上底色和已完成的模型数量。</string>
+    <string name="army_progress_summary">已完成 %1$d / %2$d (%3$d%%)</string>
+    <string name="army_velocity_pro">每周进度：每週 %1$.1f 个模型 · 积压 %2$d 个</string>
+    <string name="army_stage_primed">已喷底漆</string>
+    <string name="army_stage_basecoated">已上底色</string>
+    <string name="army_stage_shaded">已做阴影</string>
+    <string name="army_stage_painted">已完成</string>
+    <string name="dialog_new_squad_title">添加军队小队</string>
+    <string name="field_squad_name">小队名称 (例如：10x 炽天使)</string>
+    <string name="field_target_models">目标模型数量</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash 油漆顾问</string>
+    <string name="ai_mode_rack">漆架照片导入器</string>
+    <string name="ai_mode_scheme">已有油漆配色方案</string>
+    <string name="ai_prompt_hint">描述微缩模型或拍摄漆架照片…</string>
+    <string name="action_capture_photo">拍摄照片</string>
+    <string name="action_run_ai">用 Gemini 分析</string>
+    <string name="action_apply_ai_result">应用到工作台</string>
+    <string name="ai_offline_badge">离线预览模式</string>
+    <string name="ai_live_badge">实时 Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">解锁 CoatCraft 专业版</string>
+    <string name="paywall_subtitle">AI 漆架与配色顾问、云端同步、调配比例及图解 PDF 指南。</string>
+    <string name="plan_monthly_title">月度工作室</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_yearly_title">年度工作台通行证</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_badge">超值推荐</string>
+    <string name="plan_lifetime_title">永久公会解锁</string>
+    <string name="plan_lifetime_price">$49.99 买断</string>
+    <string name="action_subscribe_now">通过 Google Play 继续</string>
+    <string name="action_restore_purchases">恢复购买</string>
+
+    <string name="settings_title">工作台设置与同步</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_cloud_sync">云端同步 (Google + Firestore)</string>
+    <string name="action_sign_in_google">使用 Google 登录</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="action_sign_out">登出</string>
+    <string name="settings_debug_pro_preview">调试专业版预览 (离线 QA)</string>
+    <string name="settings_import_csv">导入库存 CSV</string>
+    <string name="settings_privacy_note" formatted="false">100% 离线可用。同步和 AI 功能为可选配置。</string>
+
+    <string name="widget_empty_army">点击添加你的第一个军队小队</string>
+    <string name="widget_models_fmt">已涂装 %1$d / %2$d</string>
+    <string name="widget_pots_fmt">拥有 %1$d 瓶漆</string>
+</resources>

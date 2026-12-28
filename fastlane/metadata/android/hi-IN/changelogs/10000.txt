@@ -1,0 +1,1 @@
+Initial v1.0.0 release of CoatCraft with full Hindi localization, CIE ΔE2000 matcher, recipes, and army backlog tracker.

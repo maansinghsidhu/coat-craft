@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft 군대 밀림 추적기</string>
+    <string name="widget_description">홈 화면에서 도색된 미니어처와 보유 중인 물감 통을 추적하세요.</string>
+    <string name="shortcut_store_lookup_short">보유 확인</string>
+    <string name="shortcut_store_lookup_long">이 물감을 가지고 있나? 매장 조회</string>
+    <string name="shortcut_recipe_short">레시피 스택</string>
+    <string name="shortcut_recipe_long">레이어드 레시피 작업대 열기</string>
+
+    <string name="bench_title">CoatCraft 작업대</string>
+    <string name="bench_subtitle">보유 %1$d개 · 위시리스트 %2$d개</string>
+    <string name="mode_matrix">매트릭스</string>
+    <string name="mode_recipes">레시피</string>
+    <string name="mode_army">군대</string>
+    <string name="action_store_lookup">보유 중?</string>
+    <string name="action_settings">작업대 설정</string>
+    <string name="action_upgrade_pro">프로</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">물감 이름, 브랜드 또는 SKU 검색…</string>
+    <string name="filter_all_brands">모든 브랜드</string>
+    <string name="filter_all_stock">모든 재고</string>
+    <string name="filter_owned_only">보유한 물감만</string>
+    <string name="filter_shopping_list">쇼핑 목록</string>
+    <string name="stock_full">가득 참</string>
+    <string name="stock_low">부족함</string>
+    <string name="stock_empty">바닥남</string>
+    <string name="stock_wishlist">위시리스트</string>
+    <string name="stock_unowned">미보유</string>
+
+    <string name="finish_base">베이스</string>
+    <string name="finish_layer">레이어</string>
+    <string name="finish_shade">셰이드 (워시)</string>
+    <string name="finish_contrast">스피드페인트</string>
+    <string name="finish_metallic">메탈릭</string>
+    <string name="finish_technical">테크니컬</string>
+
+    <string name="matrix_empty_title">필터와 일치하는 물감이 없습니다</string>
+    <string name="matrix_empty_body">검색어를 지우거나 브랜드를 변경하여 전체 견본 장부를 확인하세요.</string>
+    <string name="action_reset_filters">필터 초기화</string>
+    <string name="action_add_custom_paint">사용자 정의 물감 추가</string>
+
+    <string name="sheet_match_title">ΔE2000 브랜드 간 물감 매치</string>
+    <string name="sheet_stock_label">물감 통 재고 상태</string>
+    <string name="sheet_calibrate_label">견본 16진수 색상 보정</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (예: #8F1A1A)</string>
+    <string name="action_apply_hex">보정 적용</string>
+    <string name="action_reset_hex">기본 16진수로 초기화</string>
+    <string name="sheet_equivalents_title">가장 가까운 대체 색상 (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">보유한 대체 색상만 표시</string>
+    <string name="delta_e_exact">정확히 일치</string>
+    <string name="delta_e_close">유사한 대체 색상</string>
+    <string name="delta_e_shift">감지 가능한 차이</string>
+    <string name="delta_e_distant">포인트 / 거리감 있는 색상</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">보정됨</string>
+    <string name="action_close">닫기</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+
+    <string name="recipes_header">레이어드 레시피 카드</string>
+    <string name="action_new_recipe">새 레시피</string>
+    <string name="action_ai_importer">AI 배색 구성</string>
+    <string name="action_export_shopping_list">쇼핑 목록 내보내기</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="recipes_empty_title">레시피 카드가 없습니다</string>
+    <string name="recipes_empty_body">프라이머부터 하이라이트까지의 코트 스택을 만들거나 Gemini AI로 생성하세요.</string>
+    <string name="recipe_steps_count">코트 %1$d개 · 부족 %2$d개</string>
+    <string name="recipe_add_coat">코트 단계 추가</string>
+    <string name="recipe_move_up">위로 이동</string>
+    <string name="recipe_move_down">아래로 이동</string>
+    <string name="recipe_mix_ratio">혼합 비율 %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">프로 버전은 사용자 정의 혼합 비율과 일러스트 PDF 가이드를 지원합니다.</string>
+
+    <string name="stage_primer">프라이머</string>
+    <string name="stage_base">베이스</string>
+    <string name="stage_wash">워시</string>
+    <string name="stage_drybrush">드라이브러시</string>
+    <string name="stage_highlight">하이라이트</string>
+    <string name="stage_glaze">글레이즈</string>
+    <string name="stage_technical">테크니컬</string>
+
+    <string name="dialog_new_recipe_title">레시피 카드 생성</string>
+    <string name="field_recipe_name">레시피 이름 (예: 그림다크 황동 갑옷)</string>
+    <string name="field_army_name">군대 / 진영</string>
+    <string name="field_target_surface">대상 표면 (갑옷, 망토, 피부)</string>
+    <string name="dialog_add_step_title">코트 레이어 추가</string>
+    <string name="field_paint_picker">카탈로그에서 물감 선택</string>
+    <string name="field_dilution_note">희석 / 기법 노트</string>
+
+    <string name="army_header">군대 밀림(Backlog) 추적기</string>
+    <string name="action_new_squad">분대 추가</string>
+    <string name="action_export_pdf">PDF 가이드</string>
+    <string name="action_export_zip">백업 ZIP</string>
+    <string name="army_empty_title">추적 중인 군대 분대가 없습니다</string>
+    <string name="army_empty_body">첫 번째 유닛 부대를 추가하여 프라이머, 베이스, 완료된 모델 수를 추적하세요.</string>
+    <string name="army_progress_summary">도색 완료 %1$d / %2$d (%3$d%%)</string>
+    <string name="army_velocity_pro">주간 도색 속도: 주당 %1$.1f개 모델 · 밀림 %2$d개</string>
+    <string name="army_stage_primed">프라이머 완료</string>
+    <string name="army_stage_basecoated">베이스 도색 완료</string>
+    <string name="army_stage_shaded">셰이드 완료</string>
+    <string name="army_stage_painted">완성</string>
+    <string name="dialog_new_squad_title">군대 분대 추가</string>
+    <string name="field_squad_name">분대 이름 (예: 인터세서 10기)</string>
+    <string name="field_target_models">목표 모델 수</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash 물감 어드바이저</string>
+    <string name="ai_mode_rack">물감 랙 사진 가져오기</string>
+    <string name="ai_mode_scheme">보유 물감 배색 구성</string>
+    <string name="ai_prompt_hint">미니어처를 설명하거나 물감 랙 사진 촬영…</string>
+    <string name="action_capture_photo">사진 촬영</string>
+    <string name="action_run_ai">Gemini로 분석</string>
+    <string name="action_apply_ai_result">작업대에 적용</string>
+    <string name="ai_offline_badge">오프라인 미리보기 모드</string>
+    <string name="ai_live_badge">라이브 Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">CoatCraft 프로 잠금 해제</string>
+    <string name="paywall_subtitle">AI 랙 및 배색 어드바이저, 클라우드 동기화, 혼합 비율 및 일러스트 PDF 가이드.</string>
+    <string name="plan_monthly_title">월간 스튜디오</string>
+    <string name="plan_monthly_price">$3.99 / 월</string>
+    <string name="plan_yearly_title">연간 작업대 패스</string>
+    <string name="plan_yearly_price">$24.99 / 년</string>
+    <string name="plan_yearly_badge">최고 가성비</string>
+    <string name="plan_lifetime_title">평생 길드 잠금 해제</string>
+    <string name="plan_lifetime_price">$49.99 (일시불)</string>
+    <string name="action_subscribe_now">Google Play로 계속하기</string>
+    <string name="action_restore_purchases">구매 복원</string>
+
+    <string name="settings_title">작업대 설정 및 동기화</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_cloud_sync">클라우드 동기화 (Google + Firestore)</string>
+    <string name="action_sign_in_google">Google로 로그인</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="settings_debug_pro_preview">프로 미리보기 디버그 (오프라인 QA)</string>
+    <string name="settings_import_csv">인벤토리 CSV 가져오기</string>
+    <string name="settings_privacy_note" formatted="false">100% 오프라인 작동. 동기화와 AI는 선택 사항입니다.</string>
+
+    <string name="widget_empty_army">탭하여 첫 번째 군대 분대 추가</string>
+    <string name="widget_models_fmt">도색 완료 %1$d / %2$d</string>
+    <string name="widget_pots_fmt">보유 중인 물감 통 %1$d개</string>
+</resources>

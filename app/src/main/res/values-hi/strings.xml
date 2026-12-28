@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft आर्मी बैकलॉग</string>
+    <string name="widget_description">अपनी होम स्क्रीन से पेंट किए गए लघु मॉडल और पॉट ट्रैक करें।</string>
+    <string name="shortcut_store_lookup_short">मालिक चेक</string>
+    <string name="shortcut_store_lookup_long">क्या मेरे पास यह पेंट है? स्टोर लुकअप</string>
+    <string name="shortcut_recipe_short">रेसिपी स्टैक</string>
+    <string name="shortcut_recipe_long">लेयर्ड रेसिपी वर्कबेंच खोलें</string>
+
+    <string name="bench_title">CoatCraft वर्कबेंच</string>
+    <string name="bench_subtitle">%1$d स्वामित्व · %2$d विशलिस्ट</string>
+    <string name="mode_matrix">मैट्रिक्स</string>
+    <string name="mode_recipes">रेसिपी</string>
+    <string name="mode_army">आर्मी</string>
+    <string name="action_store_lookup">क्या मेरे पास है?</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_upgrade_pro">प्रो</string>
+    <string name="badge_pro_active">प्रो</string>
+
+    <string name="search_paints_hint">पेंट का नाम, ब्रांड या SKU खोजें…</string>
+    <string name="filter_all_brands">सभी ब्रांड</string>
+    <string name="filter_all_stock">सभी स्टॉक</string>
+    <string name="filter_owned_only">केवल स्वामित्व वाले</string>
+    <string name="filter_shopping_list">शॉपिंग लिस्ट</string>
+    <string name="stock_full">भरा हुआ</string>
+    <string name="stock_low">कम</string>
+    <string name="stock_empty">खाली</string>
+    <string name="stock_wishlist">विशलिस्ट</string>
+    <string name="stock_unowned">स्वामित्व नहीं</string>
+
+    <string name="finish_base">बेस</string>
+    <string name="finish_layer">लेयर</string>
+    <string name="finish_shade">वाश</string>
+    <string name="finish_contrast">स्पीडपेंट</string>
+    <string name="finish_metallic">मेटालिक</string>
+    <string name="finish_technical">टेक्निकल</string>
+
+    <string name="matrix_empty_title">कोई पेंट आपके फ़िल्टर से मेल नहीं खाता</string>
+    <string name="matrix_empty_body">पूर्ण स्वैच लेजर देखने के लिए अपना खोज प्रश्न साफ़ करें या ब्रांड बदलें।</string>
+    <string name="action_reset_filters">फ़िल्टर रीसेट करें</string>
+    <string name="action_add_custom_paint">कस्टम पेंट जोड़ें</string>
+
+    <string name="sheet_match_title">ΔE2000 क्रॉस-ब्रांड मिलान</string>
+    <string name="sheet_stock_label">पॉट स्टॉक स्थिति</string>
+    <string name="sheet_calibrate_label">स्वैच हेक्स कैलिब्रेट करें</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (उदा. #8F1A1A)</string>
+    <string name="action_apply_hex">कैलिब्रेशन लागू करें</string>
+    <string name="action_reset_hex">फ़ैक्टरी हेक्स रीसेट करें</string>
+    <string name="sheet_equivalents_title">निकटतम समकक्ष (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">केवल स्वामित्व वाले समकक्ष दिखाएं</string>
+    <string name="delta_e_exact">सटीक मिलान</string>
+    <string name="delta_e_close">निकटतम समकक्ष</string>
+    <string name="delta_e_shift">ध्यान देने योग्य बदलाव</string>
+    <string name="delta_e_distant">एक्सेंट / दूर का</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">कैलिब्रेटेड</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+
+    <string name="recipes_header">लेयर्ड रेसिपी कार्ड</string>
+    <string name="action_new_recipe">नई रेसिपी</string>
+    <string name="action_ai_importer">AI स्कीम</string>
+    <string name="action_export_shopping_list">शॉपिंग लिस्ट निर्यात करें</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
+    <string name="recipes_empty_title">अभी तक कोई रेसिपी कार्ड नहीं</string>
+    <string name="recipes_empty_body">प्राइमर-से-हाइलाइट कोट स्टैक बनाएं या जेमिनी AI के साथ बनाएं।</string>
+    <string name="recipe_steps_count">%1$d कोट · %2$d गायब</string>
+    <string name="recipe_add_coat">कोट चरण जोड़ें</string>
+    <string name="recipe_move_up">कोट ऊपर ले जाएं</string>
+    <string name="recipe_move_down">कोट नीचे ले जाएं</string>
+    <string name="recipe_mix_ratio">मिश्रण अनुपात %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">प्रो कस्टम मिश्रण अनुपात और सचित्र PDF गाइड अनलॉक करता है।</string>
+
+    <string name="stage_primer">प्राइमर</string>
+    <string name="stage_base">बेस</string>
+    <string name="stage_wash">वाश</string>
+    <string name="stage_drybrush">ड्राइब्रश</string>
+    <string name="stage_highlight">हाइलाइट</string>
+    <string name="stage_glaze">ग्लेज़</string>
+    <string name="stage_technical">टेक्निकल</string>
+
+    <string name="dialog_new_recipe_title">रेसिपी कार्ड बनाएं</string>
+    <string name="field_recipe_name">रेसिपी का नाम (उदा. ग्रिमडार्क ब्रास आर्मर)</string>
+    <string name="field_army_name">आर्मी / फैक्शन्स</string>
+    <string name="field_target_surface">लक्ष्य सतह (आर्मर, क्लॉक, स्किन)</string>
+    <string name="dialog_add_step_title">कोट लेयर जोड़ें</string>
+    <string name="field_paint_picker">कैटलॉग से पेंट चुनें</string>
+    <string name="field_dilution_note">पतला करना / तकनीक नोट</string>
+
+    <string name="army_header">आर्मी बैकलॉग ट्रैकर</string>
+    <string name="action_new_squad">स्क्वाड जोड़ें</string>
+    <string name="action_export_pdf">PDF गाइड</string>
+    <string name="action_export_zip">बैकअप ZIP</string>
+    <string name="army_empty_title">कोई आर्मी स्क्वाड ट्रैक नहीं किया गया</string>
+    <string name="army_empty_body">प्राइमेड, बेसकोटेड और तैयार मॉडल को ट्रैक करने के लिए अपना पहला यूनिट बैच जोड़ें।</string>
+    <string name="army_progress_summary">%1$d / %2$d चित्रित (%3$d%%)</string>
+    <string name="army_velocity_pro">साप्ताहिक गति: %1$.1f मॉडल/सप्ताह · बैकलॉग में %2$d</string>
+    <string name="army_stage_primed">प्राइमेड</string>
+    <string name="army_stage_basecoated">बेसकोटेड</string>
+    <string name="army_stage_shaded">शेडेड</string>
+    <string name="army_stage_painted">तैयार</string>
+    <string name="dialog_new_squad_title">आर्मी स्क्वाड जोड़ें</string>
+    <string name="field_squad_name">स्क्वाड का नाम (उदा. 10x इंटरसेसर्स)</string>
+    <string name="field_target_models">लक्ष्य मॉडल संख्या</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash पेंट एडवाइजर</string>
+    <string name="ai_mode_rack">रैक फोटो आयातक</string>
+    <string name="ai_mode_scheme">स्वामित्व-पेंट स्कीम</string>
+    <string name="ai_prompt_hint">लघु या रैक फोटो का वर्णन करें…</string>
+    <string name="action_capture_photo">फोटो लें</string>
+    <string name="action_run_ai">जेमिनी के साथ विश्लेषण करें</string>
+    <string name="action_apply_ai_result">वर्कबेंच पर लागू करें</string>
+    <string name="ai_offline_badge">ऑफ़लाइन पूर्वावलोकन मोड</string>
+    <string name="ai_live_badge">लाइव Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">CoatCraft प्रो अनलॉक करें</string>
+    <string name="paywall_subtitle">AI रैक और स्कीम एडवाइजर, क्लाउड सिंक, मिश्रण अनुपात और सचित्र PDF गाइड।</string>
+    <string name="plan_monthly_title">मासिक स्टूडियो</string>
+    <string name="plan_monthly_price">$3.99 / माह</string>
+    <string name="plan_yearly_title">वार्षिक बेंच पास</string>
+    <string name="plan_yearly_price">$24.99 / वर्ष</string>
+    <string name="plan_yearly_badge">सबसे अच्छा मूल्य</string>
+    <string name="plan_lifetime_title">आजीवन गिल्ड अनलॉक</string>
+    <string name="plan_lifetime_price">$49.99 एक बार</string>
+    <string name="action_subscribe_now">Google Play के साथ जारी रखें</string>
+    <string name="action_restore_purchases">खरीद पुनर्स्थापित करें</string>
+
+    <string name="settings_title">बेंच सेटिंग्स और सिंक</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक रंग</string>
+    <string name="settings_cloud_sync">क्लाउड सिंक (Google + Firestore)</string>
+    <string name="action_sign_in_google">Google से साइन इन करें</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="action_sign_out">साइन आउट</string>
+    <string name="settings_debug_pro_preview">डिबग प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+    <string name="settings_import_csv">इन्वेंट्री CSV आयात करें</string>
+    <string name="settings_privacy_note" formatted="false">100% ऑफ़लाइन सक्षम। सिंक और AI वैकल्पिक हैं।</string>
+
+    <string name="widget_empty_army">अपना पहला आर्मी स्क्वाड जोड़ने के लिए टैप करें</string>
+    <string name="widget_models_fmt">%1$d / %2$d चित्रित</string>
+    <string name="widget_pots_fmt">%1$d पॉट स्वामित्व</string>
+</resources>

@@ -1,0 +1,6 @@
+Initial v1.0.0 release of CoatCraft:
+• 75+ miniature paints across Citadel, Vallejo, Army Painter, AK 3rd Gen, and Pro Acryl
+• Exact CIE ΔE2000 cross-brand matcher with manual hex calibration
+• Interactive Layered Recipe Workbench & Army Backlog Tracker
+• Glance Home Screen Widget & "Do I Own This?" App Shortcut
+• Optional Pro tier with Gemini 2.5 Flash scheme advisor, PDF guides, and Cloud Sync

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCraft</string>
+    <string name="widget_name">CoatCraft アーミーバックログ</string>
+    <string name="widget_description">ホーム画面からペイント済みミニチュアや塗料の在庫を追跡します。</string>
+    <string name="shortcut_store_lookup_short">所有確認</string>
+    <string name="shortcut_store_lookup_long">この塗料を持っているか？店舗検索</string>
+    <string name="shortcut_recipe_short">レシピスタック</string>
+    <string name="shortcut_recipe_long">レイヤーレシピワークベンチを開く</string>
+
+    <string name="bench_title">CoatCraft ワークベンチ</string>
+    <string name="bench_subtitle">所有 %1$d ・ ウィッシュリスト %2$d</string>
+    <string name="mode_matrix">マトリックス</string>
+    <string name="mode_recipes">レシピ</string>
+    <string name="mode_army">アーミー</string>
+    <string name="action_store_lookup">持っている？</string>
+    <string name="action_settings">ベンチ設定</string>
+    <string name="action_upgrade_pro">Pro</string>
+    <string name="badge_pro_active">PRO</string>
+
+    <string name="search_paints_hint">カラー名、ブランド、SKUを検索…</string>
+    <string name="filter_all_brands">すべてのブランド</string>
+    <string name="filter_all_stock">すべての在庫</string>
+    <string name="filter_owned_only">所有のみ</string>
+    <string name="filter_shopping_list">買い物リスト</string>
+    <string name="stock_full">満杯</string>
+    <string name="stock_low">残りわずか</string>
+    <string name="stock_empty">空</string>
+    <string name="stock_wishlist">ウィッシュリスト</string>
+    <string name="stock_unowned">未所有</string>
+
+    <string name="finish_base">ベース</string>
+    <string name="finish_layer">レイヤー</string>
+    <string name="finish_shade">シェイド</string>
+    <string name="finish_contrast">スピードペイント</string>
+    <string name="finish_metallic">メタリック</string>
+    <string name="finish_technical">テクニカル</string>
+
+    <string name="matrix_empty_title">フィルターに一致する塗料がありません</string>
+    <string name="matrix_empty_body">検索クエリをクリアするか、ブランドを切り替えてスウォッチ一覧を表示してください。</string>
+    <string name="action_reset_filters">フィルターをリセット</string>
+    <string name="action_add_custom_paint">カスタム塗料を追加</string>
+
+    <string name="sheet_match_title">ΔE2000 ブランド間カラーマッチ</string>
+    <string name="sheet_stock_label">ボトル在庫状態</string>
+    <string name="sheet_calibrate_label">スウォッチHEXを校正</string>
+    <string name="sheet_calibrate_hint">#RRGGBB (例: #8F1A1A)</string>
+    <string name="action_apply_hex">校正を適用</string>
+    <string name="action_reset_hex">初期HEXにリセット</string>
+    <string name="sheet_equivalents_title">最も近い近似色 (ΔE2000)</string>
+    <string name="sheet_owned_equivalents_only">所有している近似色のみ表示</string>
+    <string name="delta_e_exact">完全一致</string>
+    <string name="delta_e_close">近い近似色</string>
+    <string name="delta_e_shift">知覚可能な違い</string>
+    <string name="delta_e_distant">アクセント / 離れた色</string>
+    <string name="delta_e_score">ΔE %1$.1f</string>
+    <string name="label_calibrated">校正済み</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_delete">削除</string>
+
+    <string name="recipes_header">レイヤーレシピカード</string>
+    <string name="action_new_recipe">新規レシピ</string>
+    <string name="action_ai_importer">AIスキーム</string>
+    <string name="action_export_shopping_list">買い物リストをエクスポート</string>
+    <string name="action_export_csv">CSVをエクスポート</string>
+    <string name="recipes_empty_title">レシピカードがありません</string>
+    <string name="recipes_empty_body">プライマーからハイライトまでのスタックを作成するか、Gemini AIで生成します。</string>
+    <string name="recipe_steps_count">%1$d コート · %2$d 不足</string>
+    <string name="recipe_add_coat">コートステップを追加</string>
+    <string name="recipe_move_up">上に移動</string>
+    <string name="recipe_move_down">下に移動</string>
+    <string name="recipe_mix_ratio">混合比 %1$d:%2$d</string>
+    <string name="recipe_pro_mix_hint">Pro版ではカスタム混合比と図解付きPDFガイドが解放されます。</string>
+
+    <string name="stage_primer">プライマー</string>
+    <string name="stage_base">ベース</string>
+    <string name="stage_wash">ウォッシュ</string>
+    <string name="stage_drybrush">ドライブラッシュ</string>
+    <string name="stage_highlight">ハイライト</string>
+    <string name="stage_glaze">レイズ / グレイズ</string>
+    <string name="stage_technical">テクニカル</string>
+
+    <string name="dialog_new_recipe_title">レシピカードを作成</string>
+    <string name="field_recipe_name">レシピ名 (例: グリムダーク真鍮アーマー)</string>
+    <string name="field_army_name">アーミー / ファクション</string>
+    <string name="field_target_surface">対象表面 (アーマー、マント、肌)</string>
+    <string name="dialog_add_step_title">コートレイヤーを追加</string>
+    <string name="field_paint_picker">カタログから塗料を選択</string>
+    <string name="field_dilution_note">薄め方 / テクニックノート</string>
+
+    <string name="army_header">アーミーバックロッカー</string>
+    <string name="action_new_squad">分隊を追加</string>
+    <string name="action_export_pdf">PDFガイド</string>
+    <string name="action_export_zip">バックアップZIP</string>
+    <string name="army_empty_title">追跡中の分隊はありません</string>
+    <string name="army_empty_body">最初のユニットバッチを追加して、プライマー、ベースコート、完了モデル数を追跡しましょう。</string>
+    <string name="army_progress_summary">%1$d / %2$d ペイント済み (%3$d%%)</string>
+    <string name="army_velocity_pro">週間ペース: %1$.1f モデル/週 · バックログ %2$d</string>
+    <string name="army_stage_primed">プライマー済み</string>
+    <string name="army_stage_basecoated">ベースコート済み</string>
+    <string name="army_stage_shaded">シェイド済み</string>
+    <string name="army_stage_painted">完成</string>
+    <string name="dialog_new_squad_title">アーミー分隊を追加</string>
+    <string name="field_squad_name">分隊名 (例: インターセッサー 10体)</string>
+    <string name="field_target_models">目標モデル数</string>
+
+    <string name="ai_sheet_title">Gemini 2.5 Flash ペイントアドバイザー</string>
+    <string name="ai_mode_rack">ラック写真インポーター</string>
+    <string name="ai_mode_scheme">所有塗料スキーム</string>
+    <string name="ai_prompt_hint">ミニチュアの説明または塗料ラックの写真を撮影…</string>
+    <string name="action_capture_photo">写真を撮影</string>
+    <string name="action_run_ai">Geminiで分析</string>
+    <string name="action_apply_ai_result">ワークベンチに適用</string>
+    <string name="ai_offline_badge">オフラインプレビューモード</string>
+    <string name="ai_live_badge">ライブ Gemini 2.5 Flash</string>
+
+    <string name="paywall_title">CoatCraft Pro を解除</string>
+    <string name="paywall_subtitle">AIラック・スキームアドバイザー、クラウド同期、混合比、図解付きPDFガイド。</string>
+    <string name="plan_monthly_title">月額スタジオ</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_yearly_title">年間ベンチパス</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_badge">一番お得</string>
+    <string name="plan_lifetime_title">永久ギルドアンロック</string>
+    <string name="plan_lifetime_price">$49.99 一回払い</string>
+    <string name="action_subscribe_now">Google Play で続ける</string>
+    <string name="action_restore_purchases">購入を復元</string>
+
+    <string name="settings_title">ベンチ設定 &amp; 同期</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_cloud_sync">クラウド同期 (Google + Firestore)</string>
+    <string name="action_sign_in_google">Google でサインイン</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="settings_debug_pro_preview">Proプレビューをデバッグ (オフラインQA)</string>
+    <string name="settings_import_csv">インベントリCSVをインポート</string>
+    <string name="settings_privacy_note" formatted="false">100%オフライン対応。同期とAIはオプションです。</string>
+
+    <string name="widget_empty_army">タップして最初の分隊を追加</string>
+    <string name="widget_models_fmt">%1$d / %2$d ペイント済み</string>
+    <string name="widget_pots_fmt">%1$d 個のボトルを所有</string>
+</resources>
