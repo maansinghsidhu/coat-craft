@@ -511,9 +511,7 @@ private fun AddCoatStepDialog(
         title = { Text(stringResource(R.string.dialog_add_step_title)) },
         text = {
             Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .semantics { testTagsAsResourceId = true },
+                modifier = Modifier.verticalScroll(rememberScrollState()).semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
@@ -560,9 +558,7 @@ private fun AddCoatStepDialog(
                             style = MonoMetricStyle,
                             modifier = Modifier.weight(1f),
                         )
-                        OutlinedButton(onClick = { mixB = (mixB + 1).coerceAtMost(4) }) {
-                            Text("+Medium")
-                        }
+                        OutlinedButton(onClick = { mixB = (mixB + 1).coerceAtMost(4) }) { Text("+Medium") }
                     }
                 } else {
                     Text(
@@ -575,21 +571,13 @@ private fun AddCoatStepDialog(
         },
         confirmButton = {
             Button(
-                onClick = {
-                    val chosen = selectedPaint ?: return@Button
-                    onSave(stage, chosen, note, mixA, mixB)
-                },
+                onClick = { selectedPaint?.let { onSave(stage, it, note, mixA, mixB) } },
                 enabled = selectedPaint != null,
                 modifier = Modifier.testTag("btn_save_coat_step"),
-            ) {
-                Text(stringResource(R.string.action_save))
-            }
+            ) { Text(stringResource(R.string.action_save)) }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("btn_cancel_coat_step"),
-            ) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_coat_step")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
