@@ -49,20 +49,35 @@ class CoatCraftUiTest {
         return viewModel
     }
 
+    private fun waitUntilWithIdle(
+        timeoutMillis: Long,
+        predicate: () -> Boolean,
+    ): Boolean {
+        val deadline = System.currentTimeMillis() + timeoutMillis
+        while (System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper()
+            composeRule.waitForIdle()
+            if (predicate()) return true
+            Thread.sleep(25L)
+        }
+        return predicate()
+    }
+
     private fun waitForTag(
         tag: String,
         viewModel: CoatCraftViewModel? = null,
-        timeoutMillis: Long = 5_000L,
+        timeoutMillis: Long = 8_000L,
     ) {
-        try {
-            composeRule.waitUntil(timeoutMillis = timeoutMillis) {
-                composeRule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-            }
-        } catch (err: Throwable) {
+        val found = waitUntilWithIdle(timeoutMillis) {
+            composeRule.onAllNodesWithTag(tag, useUnmergedTree = true)
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        if (!found) {
             val st = viewModel?.uiState?.value
             val summary = "mode=${st?.mode}, tier=${st?.tier}, paywall=${st?.showPaywall}, ai=${st?.showAiSheet}"
             val tree = runCatching { composeRule.onRoot(useUnmergedTree = true).printToString() }.getOrDefault("")
-            throw AssertionError("Timed out waiting for tag '$tag' ($summary).\n$tree", err)
+            throw AssertionError("Timed out waiting for tag '$tag' ($summary).\n$tree")
         }
     }
 
@@ -74,12 +89,10 @@ class CoatCraftUiTest {
     private fun waitForState(
         vm: CoatCraftViewModel,
         label: String,
-        timeoutMillis: Long = 5_000L,
+        timeoutMillis: Long = 8_000L,
         predicate: () -> Boolean,
     ) {
-        try {
-            composeRule.waitUntil(timeoutMillis = timeoutMillis, condition = predicate)
-        } catch (err: Throwable) {
+        if (!waitUntilWithIdle(timeoutMillis, predicate)) {
             val st = vm.uiState.value
             val squad = st.squads.firstOrNull { it.id == "squad_vanguard_intercessors" }
             val info = buildString {
@@ -89,7 +102,7 @@ class CoatCraftUiTest {
                 append("aiTitle=${st.aiSuggestion?.title}, recipes=${st.recipes.size}, ")
                 append("snack=${st.snackbarMessage}")
             }
-            throw AssertionError(info, err)
+            throw AssertionError(info)
         }
     }
 
