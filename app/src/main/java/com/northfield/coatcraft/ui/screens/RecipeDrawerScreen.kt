@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -46,7 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -87,8 +88,8 @@ fun RecipeDrawerScreen(
     onExportCsv: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showNewRecipeDialog by remember { mutableStateOf(false) }
-    var showAddStepDialog by remember { mutableStateOf(false) }
+    var showNewRecipeDialog by rememberSaveable { mutableStateOf(false) }
+    var showAddStepDialog by rememberSaveable { mutableStateOf(false) }
     val activeRecipe = state.activeRecipe
     val haptics = LocalHapticFeedback.current
 
@@ -322,6 +323,7 @@ private fun RecipeHeaderCard(
                     text = stringResource(R.string.recipe_steps_count, recipe.steps.size, missingCount),
                     style = MonoMetricStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 Button(
                     onClick = onAddCoat,
@@ -435,9 +437,9 @@ private fun NewRecipeDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var army by remember { mutableStateOf("") }
-    var surface by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var army by rememberSaveable { mutableStateOf("") }
+    var surface by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -445,7 +447,9 @@ private fun NewRecipeDialog(
         title = { Text(stringResource(R.string.dialog_new_recipe_title)) },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(
@@ -494,11 +498,12 @@ private fun AddCoatStepDialog(
     onDismiss: () -> Unit,
     onSave: (CoatStage, PaintItem, String, Int, Int) -> Unit,
 ) {
-    var stage by remember { mutableStateOf(CoatStage.HIGHLIGHT) }
-    var selectedPaint by remember { mutableStateOf(catalog.first()) }
-    var note by remember { mutableStateOf("") }
-    var mixA by remember { mutableIntStateOf(1) }
-    var mixB by remember { mutableIntStateOf(0) }
+    var stage by rememberSaveable { mutableStateOf(CoatStage.HIGHLIGHT) }
+    var selectedPaintId by rememberSaveable { mutableStateOf(catalog.firstOrNull()?.id.orEmpty()) }
+    var note by rememberSaveable { mutableStateOf("") }
+    var mixA by rememberSaveable { mutableIntStateOf(1) }
+    var mixB by rememberSaveable { mutableIntStateOf(0) }
+    val selectedPaint = catalog.firstOrNull { it.id == selectedPaintId } ?: catalog.firstOrNull()
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -506,7 +511,7 @@ private fun AddCoatStepDialog(
         title = { Text(stringResource(R.string.dialog_add_step_title)) },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier.verticalScroll(rememberScrollState()).semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
@@ -529,8 +534,8 @@ private fun AddCoatStepDialog(
                 ) {
                     catalog.take(15).forEach { paint ->
                         FilterChip(
-                            selected = selectedPaint.id == paint.id,
-                            onClick = { selectedPaint = paint },
+                            selected = selectedPaint?.id == paint.id,
+                            onClick = { selectedPaintId = paint.id },
                             label = { Text("${paint.brand.shortCode} ${paint.name}") },
                             modifier = Modifier.testTag("chip_pick_paint_${paint.id}"),
                         )
@@ -553,9 +558,7 @@ private fun AddCoatStepDialog(
                             style = MonoMetricStyle,
                             modifier = Modifier.weight(1f),
                         )
-                        OutlinedButton(onClick = { mixB = (mixB + 1).coerceAtMost(4) }) {
-                            Text("+Medium")
-                        }
+                        OutlinedButton(onClick = { mixB = (mixB + 1).coerceAtMost(4) }) { Text("+Medium") }
                     }
                 } else {
                     Text(
@@ -568,14 +571,13 @@ private fun AddCoatStepDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onSave(stage, selectedPaint, note, mixA, mixB) },
+                onClick = { selectedPaint?.let { onSave(stage, it, note, mixA, mixB) } },
+                enabled = selectedPaint != null,
                 modifier = Modifier.testTag("btn_save_coat_step"),
-            ) {
-                Text(stringResource(R.string.action_save))
-            }
+            ) { Text(stringResource(R.string.action_save)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_coat_step")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },

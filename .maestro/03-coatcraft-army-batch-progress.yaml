@@ -1,0 +1,24 @@
+appId: com.northfield.coatcraft
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    id: "btn_open_paywall"
+- assertVisible:
+    id: "btn_subscribe_now"
+- takeScreenshot: "03-paywall-sheet"
+- tapOn:
+    id: "switch_debug_pro_paywall"
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "tab_army"
+- assertVisible:
+    id: "army_summary_card"
+- scrollUntilVisible:
+    element:
+      id: "btn_inc_painted_squad_vanguard_intercessors"
+    direction: DOWN
+- tapOn:
+    id: "btn_inc_painted_squad_vanguard_intercessors"
+- takeScreenshot: "03-army-backlog-progress"

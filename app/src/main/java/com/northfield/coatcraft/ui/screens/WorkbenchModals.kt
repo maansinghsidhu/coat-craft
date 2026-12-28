@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -61,7 +62,7 @@ fun AiSchemeSheet(
     onApplySuggestion: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var prompt by remember { mutableStateOf("") }
+    var prompt by rememberSaveable { mutableStateOf("") }
     var capturedBitmap by remember { mutableStateOf<Bitmap?>(null) }
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview(),
@@ -164,7 +165,7 @@ fun PaywallSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val activity = LocalActivity.current
-    var selectedPlanId by remember { mutableStateOf(BuildConfig.PRODUCT_PRO_YEARLY) }
+    var selectedPlanId by rememberSaveable { mutableStateOf(BuildConfig.PRODUCT_PRO_YEARLY) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -252,7 +253,11 @@ private fun PaywallOfferCard(
                     Text(
                         text = stringResource(R.string.plan_yearly_badge),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
                     )
                 }
             }
@@ -270,6 +275,7 @@ fun BenchSettingsSheet(
     onSignInGoogle: (Activity) -> Unit,
     onSyncNow: () -> Unit,
     onSignOut: () -> Unit,
+    onDeleteCloudData: () -> Unit,
     onImportCsv: (String) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -324,6 +330,7 @@ fun BenchSettingsSheet(
                 onSignIn = { activity?.let(onSignInGoogle) },
                 onSyncNow = onSyncNow,
                 onSignOut = onSignOut,
+                onDeleteCloudData = onDeleteCloudData,
             )
             OutlinedButton(
                 onClick = { runCatching { csvLauncher.launch(arrayOf("text/*", "text/csv")) } },
@@ -389,6 +396,7 @@ private fun CloudSyncSettingsSection(
     onSignIn: () -> Unit,
     onSyncNow: () -> Unit,
     onSignOut: () -> Unit,
+    onDeleteCloudData: () -> Unit,
 ) {
     Text(text = stringResource(R.string.settings_cloud_sync), style = MaterialTheme.typography.titleMedium)
     if (signedInEmail.isNotBlank()) {
@@ -400,6 +408,12 @@ private fun CloudSyncSettingsSection(
             OutlinedButton(onClick = onSignOut, modifier = Modifier.weight(1f).testTag("btn_sign_out")) {
                 Text(stringResource(R.string.action_sign_out))
             }
+        }
+        OutlinedButton(
+            onClick = onDeleteCloudData,
+            modifier = Modifier.fillMaxWidth().testTag("btn_delete_cloud_data"),
+        ) {
+            Text("${stringResource(R.string.action_delete)} (${stringResource(R.string.settings_cloud_sync)})")
         }
     } else {
         OutlinedButton(onClick = onSignIn, modifier = Modifier.fillMaxWidth().testTag("btn_sign_in_google")) {

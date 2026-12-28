@@ -1,7 +1,7 @@
 # CoatCraft R8 / ProGuard Rules
 
-# Kotlinx Serialization
--keepattributes *Annotation*,InnerClasses
+# Kotlinx Serialization (R8 Full Mode)
+-keepattributes *Annotation*,InnerClasses,Signature,EnclosingMethod
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
@@ -9,7 +9,11 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+-keep @kotlinx.serialization.Serializable class com.northfield.coatcraft.** { *; }
 -keep,includedescriptorclasses class com.northfield.coatcraft.**$$serializer { *; }
+-keep class com.northfield.coatcraft.**$Companion {
+    kotlinx.serialization.KSerializer serializer(...);
+}
 -keepclassmembers class com.northfield.coatcraft.** {
     *** Companion;
 }

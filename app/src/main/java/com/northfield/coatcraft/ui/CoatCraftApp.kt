@@ -191,6 +191,7 @@ private fun WorkbenchModalHost(
             onSignInGoogle = viewModel::signInWithGoogle,
             onSyncNow = viewModel::syncNow,
             onSignOut = viewModel::signOut,
+            onDeleteCloudData = viewModel::deleteCloudAccountData,
             onImportCsv = viewModel::importCsvText,
         )
     }
@@ -229,6 +230,7 @@ private fun WorkbenchTopBar(
                         style = MonoMetricStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
 

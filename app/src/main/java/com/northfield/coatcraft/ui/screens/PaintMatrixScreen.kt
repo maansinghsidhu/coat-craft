@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
@@ -45,7 +47,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -65,9 +67,7 @@ import com.northfield.coatcraft.domain.model.PaintFinish
 import com.northfield.coatcraft.domain.model.PaintItem
 import com.northfield.coatcraft.domain.model.PotStockState
 import com.northfield.coatcraft.ui.CoatCraftUiState
-import com.northfield.coatcraft.ui.theme.AmberLowStock
 import com.northfield.coatcraft.ui.theme.MonoMetricStyle
-import com.northfield.coatcraft.ui.theme.OliveSuccess
 
 @Composable
 fun PaintMatrixScreen(
@@ -82,7 +82,7 @@ fun PaintMatrixScreen(
     onAddCustomPaint: (String, String, String, PaintFinish) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showAddPaintDialog by remember { mutableStateOf(false) }
+    var showAddPaintDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -223,8 +223,8 @@ private fun MatrixFilterRow(
         }
         OutlinedButton(
             onClick = onOpenAddCustom,
-            modifier = Modifier.height(34.dp).testTag("btn_add_custom_paint"),
-            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_add_custom_paint"),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
         ) {
             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
@@ -328,9 +328,11 @@ fun StockStatePill(
     modifier: Modifier = Modifier,
 ) {
     val (bg, fg) = when (state) {
-        PotStockState.FULL -> OliveSuccess.copy(alpha = 0.16f) to OliveSuccess
-        PotStockState.LOW -> AmberLowStock.copy(alpha = 0.18f) to AmberLowStock
-        PotStockState.EMPTY -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
+        PotStockState.FULL ->
+            MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+        PotStockState.LOW ->
+            MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        PotStockState.EMPTY -> MaterialTheme.colorScheme.error.copy(alpha = 0.14f) to MaterialTheme.colorScheme.error
         PotStockState.WISHLIST ->
             MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
         PotStockState.UNOWNED ->
@@ -340,6 +342,7 @@ fun StockStatePill(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .border(1.dp, fg.copy(alpha = 0.35f), RoundedCornerShape(8.dp)),
@@ -347,7 +350,7 @@ fun StockStatePill(
         shape = RoundedCornerShape(8.dp),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
@@ -392,10 +395,10 @@ private fun AddCustomPaintDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String, PaintFinish) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var code by remember { mutableStateOf("") }
-    var hex by remember { mutableStateOf("#C67D30") }
-    var finish by remember { mutableStateOf(PaintFinish.LAYER) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var code by rememberSaveable { mutableStateOf("") }
+    var hex by rememberSaveable { mutableStateOf("#C67D30") }
+    var finish by rememberSaveable { mutableStateOf(PaintFinish.LAYER) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -403,7 +406,9 @@ private fun AddCustomPaintDialog(
         title = { Text(stringResource(R.string.action_add_custom_paint)) },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(

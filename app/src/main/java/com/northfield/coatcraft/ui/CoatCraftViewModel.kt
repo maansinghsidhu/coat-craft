@@ -582,6 +582,14 @@ class CoatCraftViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun deleteCloudAccountData() {
+        viewModelScope.launch {
+            val result = cloudSync.deleteAccountAndCloudData()
+            repository.clearSyncMetadata()
+            postMessage(result.message)
+        }
+    }
+
     fun exportShoppingList() {
         val state = uiState.value
         val text = RecipeDagEngine.buildShoppingListText(state.paints, state.recipes)

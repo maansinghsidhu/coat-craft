@@ -27,7 +27,7 @@ val BenchLightOnTertiary = Color(0xFFFFFFFF)
 val BenchLightTertiaryContainer = Color(0xFFCDE7B9)
 val BenchLightOnTertiaryContainer = Color(0xFF112107)
 
-val BenchLightError = Color(0xFFA92B2B)
+val BenchLightError = Color(0xFF931E1E)
 val BenchLightOnError = Color(0xFFFFFFFF)
 
 // Dark Palette — Slate Cutting Mat (#16191D base)

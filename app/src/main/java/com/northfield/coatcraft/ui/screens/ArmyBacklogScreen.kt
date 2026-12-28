@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
@@ -41,7 +42,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -68,7 +69,7 @@ fun ArmyBacklogScreen(
     onExportZip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showAddSquadDialog by remember { mutableStateOf(false) }
+    var showAddSquadDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -122,7 +123,10 @@ fun ArmyBacklogScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = { showAddSquadDialog = true }) {
+                    Button(
+                        onClick = { showAddSquadDialog = true },
+                        modifier = Modifier.testTag("btn_add_squad_empty"),
+                    ) {
                         Text(stringResource(R.string.action_new_squad))
                     }
                 }
@@ -331,9 +335,9 @@ private fun NewSquadDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, Int) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var faction by remember { mutableStateOf("") }
-    var targetText by remember { mutableStateOf("10") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var faction by rememberSaveable { mutableStateOf("") }
+    var targetText by rememberSaveable { mutableStateOf("10") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -341,7 +345,9 @@ private fun NewSquadDialog(
         title = { Text(stringResource(R.string.dialog_new_squad_title)) },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(

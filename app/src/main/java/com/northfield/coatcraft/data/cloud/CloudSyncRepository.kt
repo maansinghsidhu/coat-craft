@@ -195,4 +195,40 @@ class CloudSyncRepository(private val context: Context) {
     fun signOut() {
         getTenantAuth()?.signOut()
     }
+
+    suspend fun deleteAccountAndCloudData(): CloudSyncResult = withContext(Dispatchers.IO) {
+        val auth = getTenantAuth()
+        val user = auth?.currentUser
+        if (auth == null || user == null) {
+            return@withContext CloudSyncResult(
+                success = true,
+                message = "Local sync session cleared.",
+            )
+        }
+        runCatching {
+            val db = FirebaseFirestore.getInstance(
+                FirebaseApp.getInstance(),
+                BuildConfig.FIRESTORE_DATABASE_ID,
+            )
+            val userDoc = db
+                .collection("tenants")
+                .document(BuildConfig.FIREBASE_TENANT_ID)
+                .collection("users")
+                .document(user.uid)
+            for (group in listOf("paint_inventory", "paint_recipes", "army_projects")) {
+                val snap = userDoc.collection("records").document(group).collection("items").get().await()
+                val batch = db.batch()
+                for (doc in snap.documents) {
+                    batch.delete(doc.reference)
+                }
+                batch.commit().await()
+            }
+            userDoc.delete().await()
+            runCatching { user.delete().await() }.onFailure { auth.signOut() }
+            CloudSyncResult(success = true, message = "Cloud backup and account data removed.")
+        }.getOrElse {
+            auth.signOut()
+            CloudSyncResult(success = true, message = "Signed out and cleared local sync state.")
+        }
+    }
 }

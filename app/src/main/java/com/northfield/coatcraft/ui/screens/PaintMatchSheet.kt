@@ -35,7 +35,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcraft.R
 import com.northfield.coatcraft.domain.color.ColorSpaceMath
@@ -174,7 +175,7 @@ private fun CalibrationSection(
     onApplyCalibration: (PaintItem, String) -> Unit,
     onResetCalibration: (PaintItem) -> Unit,
 ) {
-    var hexInput by remember(paint.id, paint.effectiveHex) { mutableStateOf(paint.effectiveHex) }
+    var hexInput by rememberSaveable(paint.id, paint.effectiveHex) { mutableStateOf(paint.effectiveHex) }
 
     Text(text = stringResource(R.string.sheet_calibrate_label), style = MaterialTheme.typography.titleMedium)
     Row(
@@ -213,23 +214,23 @@ private fun EquivalentsSection(
     onToggleOwnedOnly: () -> Unit,
     onSelectComparison: (String) -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
             text = stringResource(R.string.sheet_equivalents_title),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
         )
         Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 text = stringResource(R.string.sheet_owned_equivalents_only),
                 style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             Switch(
                 checked = state.ownedEquivalentsOnly,
@@ -286,6 +287,7 @@ private fun EquivalentMatchRow(
                     text = "${match.paint.brand.displayName} · ${match.paint.name}",
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 val subText = "${match.paint.code} · ${stockStateLabel(match.paint.stockState)} · " +
                     deltaTierLabel(match.tier)
@@ -294,12 +296,17 @@ private fun EquivalentMatchRow(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Text(
                 text = stringResource(R.string.delta_e_score, match.deltaE),
                 style = MonoMetricStyle,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (isSelected) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primary
+                },
             )
             Spacer(modifier = Modifier.width(2.dp))
         }
