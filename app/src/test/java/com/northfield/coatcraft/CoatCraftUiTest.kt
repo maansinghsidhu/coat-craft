@@ -125,7 +125,9 @@ class CoatCraftUiTest {
         val ctx = ApplicationProvider.getApplicationContext<CoatCraftApplication>()
         val vm = CoatCraftViewModel(ctx)
         val deadline = System.currentTimeMillis() + 10_000L
-        while (vm.uiState.value.paints.isEmpty() && System.currentTimeMillis() < deadline) {
+        while ((vm.uiState.value.paints.isEmpty() || vm.uiState.value.squads.isEmpty()) &&
+            System.currentTimeMillis() < deadline
+        ) {
             ShadowLooper.idleMainLooper()
             Thread.sleep(25L)
         }
